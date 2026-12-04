@@ -323,7 +323,7 @@
 
 /* Global tactile paper finish, independent of page backgrounds and layout. */
 body, header.bg-brand-cream, section.bg-brand-cream {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.19'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.59' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.38'/%3E%3C/svg%3E");
   background-blend-mode: multiply;
   background-size: 180px 180px;
 }
@@ -424,10 +424,10 @@ html {
 section.theme-inverse, section.bg-brand-burgundy {
   background-color: var(--brand-burgundy);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='darkgrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.67' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23darkgrain)' opacity='.42'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 24% 12%, rgba(254,252,239,.085), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='darkgrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23darkgrain)' opacity='.76'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 24% 12%, rgba(254,252,239,.12), transparent 65%),
     radial-gradient(ellipse at 85% 88%, rgba(0,0,0,.19), transparent 68%);
-  background-blend-mode: soft-light, normal, normal;
+  background-blend-mode: overlay, normal, normal;
   background-size: 160px 160px, 100% 100%, 100% 100%;
 }
 @media (forced-colors: active) {
