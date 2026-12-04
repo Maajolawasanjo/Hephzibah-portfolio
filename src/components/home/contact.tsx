@@ -1,147 +1,42 @@
-import Link from "next/link";
 import { ContactForm } from "@/components/home/contact-form";
-import { Container } from "@/components/layout/container";
-import { Section } from "@/components/layout/section";
-import { Heading, Text } from "@/components/ui/typography";
 import { getPublicContactEmail } from "@/lib/contact";
 import { site } from "@/config/site";
 
-/**
- * A single editorial invitation, not a second collection of service cards.
- * The seal is decorative. Only an explicitly approved email is public.
- */
 export function Contact() {
   const email = getPublicContactEmail();
-
+  const socials = [
+    { label: "LinkedIn", href: site.contact.linkedin, symbol: "in" },
+    { label: "Instagram", href: site.contact.instagram, symbol: "◎" },
+    { label: "WhatsApp", href: site.contact.whatsappHref, symbol: "◌" },
+  ];
   return (
-    <Section
-      id="contact"
-      aria-labelledby="contact-heading"
-      className="bg-brand-cream"
-    >
-      <Container>
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6">
-          <Text variant="label" muted>
-            Let&apos;s collaborate
-          </Text>
-          <Text variant="small" muted>
-            Hephie Creatives · Lagos, Nigeria
-          </Text>
+    <section id="contact" aria-labelledby="contact-heading" className="relative isolate overflow-hidden border-t border-brand-burgundy/15 bg-brand-cream px-6 pb-12 pt-20 text-brand-burgundy sm:px-12 lg:min-h-[calc(100svh-6rem)] lg:px-[12%] lg:pt-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[52%]" style={{background:"radial-gradient(ellipse 40% 100% at 50% 110%, rgba(102,0,31,.96) 0%, rgba(102,0,31,.55) 28%, rgba(102,0,31,.13) 60%, transparent 100%)"}} />
+      <div className="relative mx-auto max-w-[54rem] px-5 pb-8 text-center sm:px-12">
+        <p className="mb-4 text-xs font-medium uppercase tracking-wide">(Contact details)</p>
+        <span aria-hidden="true" className="absolute left-0 top-[30%] text-xl">✦</span>
+        <span aria-hidden="true" className="absolute right-0 top-[30%] text-xl">+</span>
+        <h2 id="contact-heading" className="portfolio-serif text-[clamp(3rem,6.5vw,7rem)] italic leading-[0.96] tracking-[-0.055em]">
+          <span className="block">let&apos;s create</span>
+          <span className="block">something together</span>
+        </h2>
+        <span aria-hidden="true" className="absolute bottom-0 left-0 text-xl">✣</span>
+        <span aria-hidden="true" className="absolute bottom-0 right-0 text-xl">⁙</span>
+      </div>
+      <div className="mx-auto mt-12 grid max-w-[85rem] gap-12 sm:mt-16 lg:mt-20 lg:grid-cols-2 lg:gap-16">
+        <div className="flex min-w-0 flex-col items-start justify-between gap-12">
+          <div>
+            <h3 className="portfolio-serif text-4xl tracking-tight">Social</h3>
+            <ul className="mt-4 space-y-1">
+              {socials.map(({label,href,symbol}) => (
+                <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-2 text-sm transition-opacity hover:opacity-65"><span aria-hidden="true" className="w-5 text-center font-medium">{symbol}</span>{label}</a></li>
+              ))}
+            </ul>
+          </div>
+          {email ? <a href={"mailto:"+email} className="portfolio-serif max-w-full break-all text-[clamp(1.4rem,2.1vw,2rem)] hover:underline">{email} <span aria-hidden="true">✣</span></a> : <a href={site.contact.whatsappHref} className="portfolio-serif text-2xl hover:underline">{site.contact.whatsappNumber} <span aria-hidden="true">✣</span></a>}
         </div>
-
-        <div className="grid min-w-0 items-center gap-14 pb-16 pt-14 sm:gap-16 sm:pb-20 sm:pt-20 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-14 lg:pb-24 lg:pt-24">
-          <div className="min-w-0">
-            <Heading
-              id="contact-heading"
-              level={2}
-              size="xl"
-              className="max-w-[16ch] !text-[clamp(3rem,6.5vw,6.9rem)] !font-normal !leading-[1.02] !tracking-[-0.06em]"
-            >
-              Let&apos;s make your next idea
-              <span className="block font-light text-brand-burgundy/65">
-                impossible to ignore.
-              </span>
-            </Heading>
-
-            <Text variant="lead" className="mt-9 max-w-[49ch] sm:mt-11">
-              Building something new or ready for a fresh direction? I create
-              identities and visual stories that leave a lasting impression.
-            </Text>
-
-            {email ? (
-              <a
-                href={"mailto:" + email + "?subject=" + encodeURIComponent("Let's work together — Hephie Creatives")}
-                className="mt-9 inline-flex min-h-12 items-center gap-6 border-b border-brand-burgundy pb-2 text-base font-medium transition-opacity hover:opacity-75 motion-reduce:transition-none"
-              >
-                Start a conversation <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <Link
-                href="/#process"
-                className="mt-9 inline-flex min-h-12 items-center gap-6 border-b border-brand-burgundy pb-2 text-base font-medium transition-opacity hover:opacity-75 motion-reduce:transition-none"
-              >
-                Discover my approach <span aria-hidden="true">↗</span>
-              </Link>
-            )}
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="relative mx-auto flex aspect-square w-full max-w-[19rem] items-center justify-center sm:max-w-[23rem] lg:max-w-[26rem]"
-          >
-            <div className="absolute inset-0 rounded-full border border-brand-burgundy/25" />
-            <div className="absolute inset-[10%] rounded-full border border-brand-burgundy/15" />
-            <div className="absolute inset-[21%] rounded-full border border-brand-burgundy/20" />
-            <span className="font-display text-[clamp(6rem,11vw,11rem)] font-light leading-none tracking-[-0.09em]">
-              H.
-            </span>
-            <span className="absolute bottom-[14%] text-[0.62rem] font-semibold uppercase tracking-[0.19em]">
-              Hephie Creatives
-            </span>
-          </div>
-        </div>
-
-        {email && (
-          <div className="grid min-w-0 gap-8 border-t border-rule py-12 lg:grid-cols-[minmax(0,0.58fr)_minmax(0,1.42fr)] lg:gap-16">
-            <div>
-              <Text variant="label" muted>Project enquiries</Text>
-              <p className="mt-5 max-w-[22ch] font-display text-[clamp(1.65rem,2.7vw,2.75rem)] font-normal leading-[1.14] tracking-[-0.04em]">
-                Tell me what you&apos;re dreaming up.
-              </p>
-              <Text variant="small" muted className="mt-4 max-w-[43ch]">
-                This opens a prepared email in your own email application for
-                you to review and send.
-              </Text>
-            </div>
-            <ContactForm recipient={email} />
-          </div>
-        )}
-
-        <div className="mt-8 grid min-w-0 gap-x-16 gap-y-12 border-t border-rule pt-9 lg:mt-12 lg:grid-cols-2 lg:pt-12">
-          <div className="min-w-0">
-            <Text variant="label" muted>Direct contact</Text>
-            <div className="mt-6 border-t border-rule">
-              {email && (
-                <div className="border-b border-rule py-5">
-                  <Text variant="small" muted>Email</Text>
-                  <a href={"mailto:" + email} className="mt-2 inline-flex min-h-10 max-w-full items-center break-all text-base font-medium underline-offset-4 hover:underline">
-                    {email}
-                  </a>
-                </div>
-              )}
-              <div className="border-b border-rule py-5">
-                <Text variant="small" muted>WhatsApp</Text>
-                <a
-                  href={site.contact.whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chat with Hephie Creatives on WhatsApp (opens in a new tab)"
-                  className="mt-2 inline-flex min-h-10 max-w-full flex-wrap items-center gap-3 text-base font-medium underline-offset-4 hover:underline"
-                >
-                  {site.contact.whatsappNumber} <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="min-w-0">
-            <Text variant="label" muted>Connect online</Text>
-            <div className="mt-6 border-t border-rule">
-              <div className="border-b border-rule py-5">
-                <Text variant="small" muted>LinkedIn</Text>
-                <a href={site.contact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Hephzibah Uzorndu on LinkedIn (opens in a new tab)" className="mt-2 inline-flex min-h-10 max-w-full flex-wrap items-center gap-3 break-words text-base font-medium underline-offset-4 hover:underline">
-                  Hephzibah Uzorndu <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <div className="border-b border-rule py-5">
-                <Text variant="small" muted>Instagram</Text>
-                <a href={site.contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Hephie Creatives on Instagram (opens in a new tab)" className="mt-2 inline-flex min-h-10 max-w-full flex-wrap items-center gap-3 break-words text-base font-medium underline-offset-4 hover:underline">
-                  @hephie_creatives <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </Section>
+        <ContactForm recipient={email} />
+      </div>
+    </section>
   );
 }
