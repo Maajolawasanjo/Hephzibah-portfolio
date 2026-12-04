@@ -322,7 +322,7 @@
 }
 
 /* Global tactile paper finish, independent of page backgrounds and layout. */
-body, header.bg-brand-cream, section.bg-brand-cream {
+body, section.bg-brand-cream {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.59' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.38'/%3E%3C/svg%3E");
   background-blend-mode: multiply;
   background-size: 180px 180px;
@@ -335,7 +335,7 @@ body, header.bg-brand-cream, section.bg-brand-cream {
 
 }
 @media (forced-colors: active) {
-  body, header.bg-brand-cream, section.bg-brand-cream { background-image: none; }
+  body, section.bg-brand-cream { background-image: none; }
   .hero-headline > span:first-child > em { -webkit-text-stroke: 0; }
 }
 
@@ -544,3 +544,6 @@ html:has(.artwork-lightbox[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .artwork-lightbox-outgoing { display: none; }
 }
+
+/* Keep the sticky navbar clean and solid, independent of page texture. */
+header.bg-brand-cream { background-color: var(--brand-cream); background-image: none; }
