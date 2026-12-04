@@ -27,9 +27,34 @@ test("full project gallery has eight original visual placeholders and clear stat
   await expect(page.locator("section hr")).toHaveCount(0);
   await expect(page.locator("section a[href^='/work/']")).toHaveCount(0);
   for (const article of await items.all()) {
-    await expect(article.locator("img")).toHaveAttribute("src", /\/showcase\//);
-    await expect(article.getByText("Visual preview", { exact: true })).toBeVisible();
+    const preview = article.locator("img");
+    await expect(preview).toHaveAttribute("src", /\\/showcase\\//);
+    await expect(article.getByText(/Visual preview · Real artwork to follow|Layout study · Not client work/)).toBeVisible();
+
+    const layout = await article.evaluate((el) => {
+      const title = el.querySelector("h3")!.getBoundingClientRect();
+      const image = el.querySelector("img")!.getBoundingClientRect();
+      return { titleBottom: title.bottom, imageTop: image.top };
+    });
+    expect(layout.titleBottom).toBeLessThan(layout.imageTop);
+    await expect.poll(async () => preview.evaluate((img) =>
+      (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0
+    )).toBe(true);
   }
+
+  // The project grid has generous gutters and whitespace, not cramped cards.
+  const spacing = await items.first().evaluate((el) => {
+    const grid = el.parentElement!;
+    const style = getComputedStyle(grid);
+    return {
+      rowGap: parseFloat(style.rowGap),
+      columnGap: parseFloat(style.columnGap),
+      leftInset: grid.getBoundingClientRect().left,
+    };
+  });
+  expect(spacing.rowGap).toBeGreaterThanOrEqual(64);
+  expect(spacing.columnGap).toBeGreaterThanOrEqual(32);
+  expect(spacing.leftInset).toBeGreaterThanOrEqual(24);
 });
 
 test("the homepage previews open the matching gallery entry", async ({ page }) => {
