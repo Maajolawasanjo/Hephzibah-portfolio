@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("About preserves the full approved biography and connects to Design Process", async ({ page }) => {
+test("About preserves the full approved biography in the editorial layout", async ({ page }) => {
   await page.goto("/");
   const about = page.locator("#about");
 
   await expect(
-    about.getByRole("heading", { level: 2, name: "A designer who listens before she creates." })
+    about.getByRole("heading", { level: 2, name: "Creativity Purpose Quality" })
   ).toBeVisible();
 
   await expect(about.getByText("I’m Hephzibah Uzorndu,", { exact: false })).toBeVisible();
@@ -13,9 +13,8 @@ test("About preserves the full approved biography and connects to Design Process
   await expect(about.getByText("My work starts with understanding the business", { exact: false })).toBeVisible();
   await expect(about.getByText("I also bring brand stories into photography and video", { exact: false })).toBeVisible();
 
-  await expect(
-    about.getByRole("link", { name: "Explore my design process" })
-  ).toHaveAttribute("href", "/#process");
+  await expect(about.locator("[data-about-manifesto]")).toBeVisible();
+  await expect(about.locator("[data-about-biography]")).toBeVisible();
 
   await expect(page.locator("#process")).toHaveCount(1);
 });
