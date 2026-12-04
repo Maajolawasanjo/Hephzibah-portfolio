@@ -1,82 +1,31 @@
-import Link from "next/link";
-import { Container } from "@/components/layout/container";
-import { Section } from "@/components/layout/section";
-import { Heading, Text } from "@/components/ui/typography";
 import { aboutContent } from "@/content/about";
-import { site } from "@/config/site";
 
-/**
- * Screenshot-led manifesto composition: dominant statement, offset biography,
- * then the three approved creative principles as open ruled rows.
- */
+/** Open editorial portrait in words, with a compact first-person biography. */
 export function About() {
-  const emphasis = "she creates.";
-  const hasEmphasis = aboutContent.heading.endsWith(emphasis);
-  const headingLead = hasEmphasis
-    ? aboutContent.heading.slice(0, -emphasis.length)
-    : aboutContent.heading;
-
   return (
-    <Section id="about" aria-labelledby="about-heading" className="bg-brand-cream">
-      <Container>
-        <Text variant="label" muted className="mb-14 flex items-center gap-4">
-          <span>{aboutContent.eyebrow}</span>
-          <span aria-hidden="true" className="h-px w-12 bg-rule" />
-        </Text>
-
-        <Heading
-          id="about-heading"
-          level={2}
-          size="xl"
-          className="max-w-[20ch] !font-normal !leading-[0.98] !tracking-[-0.065em]"
-        >
-          {headingLead}
-          {hasEmphasis && (
-            <span className="font-light opacity-70">{emphasis}</span>
-          )}
-        </Heading>
-
-        <div className="mt-16 grid min-w-0 gap-14 lg:ml-[15%] lg:mt-24 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-[10%]">
-          <div className="min-w-0">
-            <Text variant="lead" className="max-w-[42ch]">
-              {aboutContent.intro}
-            </Text>
-            <div className="mt-8 grid gap-5">
-              {aboutContent.body.map((paragraph) => (
-                <Text key={paragraph} className="max-w-[53ch]">{paragraph}</Text>
-              ))}
-            </div>
-            <Link
-              href="/#process"
-              className="mt-9 inline-flex min-h-11 items-center gap-3 border-b border-current pb-1 text-sm font-medium transition-opacity hover:opacity-70 focus-visible:outline-offset-4 motion-reduce:transition-none"
-            >
-              Explore my design process <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-
-          <div className="min-w-0">
-            <ol className="border-t border-rule">
-              {aboutContent.principles.map((principle) => (
-                <li
-                  key={principle.index}
-                  className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-b border-rule py-6 sm:py-7"
-                >
-                  <span className="pt-1 text-xs font-medium text-muted">{principle.index}</span>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-[clamp(1.25rem,1.7vw,1.7rem)] font-medium leading-tight tracking-[-0.03em]">
-                      {principle.heading}
-                    </h3>
-                    <Text variant="small" className="mt-3 max-w-[39ch]">{principle.copy}</Text>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <Text variant="small" muted className="mt-8">
-              {site.brand} · {site.location}
-            </Text>
-          </div>
+    <section id="about" aria-labelledby="about-heading"
+      className="grid min-w-0 bg-brand-cream text-brand-burgundy lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[61%_39%]">
+      <div data-about-manifesto className="flex min-w-0 items-center justify-center px-6 py-20 sm:px-12 sm:py-24 lg:border-r lg:border-brand-burgundy/15 lg:py-28">
+        <div className="w-full max-w-[32rem]">
+          <p className="mb-4 text-xs font-medium uppercase tracking-wide">(Who am I)</p>
+          <h2 id="about-heading" className="portfolio-serif text-[clamp(3.8rem,7vw,8rem)] leading-[0.96] tracking-[-0.05em]">
+            <span className="block">Creativity</span>
+            <span className="block">Purpose</span>
+            <span className="block">Quality</span>
+          </h2>
+          <span aria-hidden="true" className="mt-6 block text-center text-xl">•</span>
         </div>
-      </Container>
-    </Section>
+      </div>
+      <div data-about-biography className="flex min-w-0 items-center justify-center px-6 pb-20 sm:px-12 lg:px-[clamp(2rem,3vw,4rem)] lg:py-24">
+        <div className="w-full max-w-[29rem]">
+          <span aria-hidden="true" className="mb-9 block text-center text-xl">◌</span>
+          <div className="space-y-5 text-[clamp(1rem,1.05vw,1.125rem)] leading-relaxed">
+            <p>{aboutContent.intro} {aboutContent.body[0]}</p>
+            <p>{aboutContent.body[1]} {aboutContent.body[2]}</p>
+          </div>
+          <span aria-hidden="true" className="mt-8 block text-center text-xl">✣</span>
+        </div>
+      </div>
+    </section>
   );
 }
