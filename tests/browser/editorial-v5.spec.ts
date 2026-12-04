@@ -1,45 +1,24 @@
 import { expect, test } from "@playwright/test";
 
-test("V5 hero is full bleed, typographically dominant and links to meaningful sections", async ({ page }) => {
+test("homepage hero uses centered editorial typography and a brand glow", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-
   const hero = page.locator("#home");
-  await expect(hero.getByRole("heading", { level: 1 })).toContainText("Design with purpose.");
-  await expect(hero.getByRole("heading", { level: 1 })).toContainText("Create with character.");
-  await expect(hero.getByRole("link", { name: /Explore my work/ })).toHaveAttribute(
-    "href", "/#selected-work"
-  );
-  await expect(hero.getByRole("link", { name: /Get to know me/ })).toHaveAttribute(
-    "href", "/#about"
-  );
-  await expect(hero.locator(".hephie-hero-photo")).toHaveCount(2);
-  await expect(hero.locator("[data-editorial-asset]")).toHaveCount(0);
-
-  const style = await hero.evaluate((node) => {
-    const photo = node.querySelector<HTMLElement>(".hephie-hero-photo")!;
-    const heading = node.querySelector<HTMLElement>("h1")!;
+  await expect(hero.getByRole("heading", { level: 1 })).toContainText("Hephzibah");
+  await expect(hero.getByRole("heading", { level: 1 })).toContainText("Brand Identity");
+  await expect(hero.getByRole("link", { name: /Scroll down & explore/i })).toHaveAttribute("href", "/#selected-work");
+  await expect(hero.locator(".hephie-hero-photo")).toHaveCount(0);
+  await expect(hero.locator("[data-hero-glow]")).toHaveCount(1);
+  await expect(hero.locator("[data-hero-glow]")).toHaveCSS("background-image", /radial-gradient/);
+  const geometry = await hero.evaluate((node) => {
     const rect = node.getBoundingClientRect();
-    const photoRect = photo.getBoundingClientRect();
-    const headingRect = heading.getBoundingClientRect();
-    const computed = getComputedStyle(photo);
-    return {
-      left: rect.left,
-      right: rect.right,
-      viewport: document.documentElement.clientWidth,
-      background: computed.backgroundImage,
-      opacity: computed.opacity,
-      filter: computed.filter,
-      headingRight: headingRect.right,
-      imageLeft: photoRect.left,
-    };
+    const heading = node.querySelector("h1")!.getBoundingClientRect();
+    return { left: rect.left, right: rect.right, viewport: document.documentElement.clientWidth,
+      centerDifference: Math.abs((heading.left + heading.right - rect.left - rect.right) / 2) };
   });
-  expect(style.left).toBeGreaterThanOrEqual(-1);
-  expect(style.right).toBeLessThanOrEqual(style.viewport + 1);
-  expect(style.background).toContain("brand-identity.webp");
-  expect(style.opacity).toBe("1");
-  expect(style.filter).toBe("none");
-  expect(style.headingRight).toBeLessThanOrEqual(style.imageLeft + 1);
+  expect(geometry.left).toBeGreaterThanOrEqual(-1);
+  expect(geometry.right).toBeLessThanOrEqual(geometry.viewport + 1);
+  expect(geometry.centerDifference).toBeLessThan(2);
 });
 
 test("V5 About and Process remain complete and use unboxed editorial layouts", async ({ page }) => {
