@@ -17,11 +17,11 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
-  const contactHref = contactReady ? "/#contact" : "/#selected-work";
-  const contactLabel = contactReady ? "Start a project" : "Explore work";
+  const contactHref = "/#contact";
+  const contactLabel = contactReady ? "Start a project" : "Let's talk";
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
+    const media = window.matchMedia("(min-width: 1280px)");
     const closeAtDesktop = () => {
       if (media.matches) setIsOpen(false);
     };
@@ -86,21 +86,21 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
           </Link>
 
           <nav
-            className="hidden items-center gap-4 lg:flex xl:gap-7"
+            className="hidden min-w-0 items-center gap-4 xl:flex 2xl:gap-6"
             aria-label="Primary navigation"
           >
             {siteNavigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="motion-nav-link inline-flex min-h-11 items-center rounded-[var(--radius-control)] text-sm font-medium opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+                className="motion-nav-link inline-flex min-h-11 items-center rounded-[var(--radius-control)] whitespace-nowrap text-sm font-medium opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <Button href={contactHref} size="sm" className="!min-h-11 !px-5">
               {contactLabel} <span aria-hidden="true">↗</span>
             </Button>
@@ -113,7 +113,7 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
             aria-controls={menuId}
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setIsOpen((value) => !value)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-current/50 px-3 text-sm font-medium lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-current/50 px-3 text-sm font-medium xl:hidden"
           >
             <span aria-hidden="true" className="text-lg leading-none">
               {isOpen ? "×" : "☰"}
@@ -129,12 +129,12 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
           aria-label="Mobile navigation"
           className={
             isOpen
-              ? "motion-menu-enter max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-current/20 pb-5 pt-3 lg:hidden"
+              ? "motion-menu-enter max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-current/20 pb-5 pt-3 xl:hidden"
               : "hidden"
           }
         >
           <ul className="flex flex-col">
-            {siteNavigation.map((item, index) => (
+            {siteNavigation.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -142,9 +142,6 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
                   className="flex min-h-12 items-center justify-between gap-4 rounded-[var(--radius-control)] py-2 text-lg font-medium"
                 >
                   <span>{item.label}</span>
-                  <span aria-hidden="true" className="text-xs opacity-60">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                 </Link>
               </li>
             ))}
