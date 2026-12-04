@@ -94,7 +94,7 @@ const originalArtwork: Record<string, StaticImageData> = {
   "/projects/4ae1ddea2_bday1.jpg": artwork44,
   "/projects/e43d02f27_bday2.jpg": artwork45,
 };
-import Link from "next/link";
+import { ArtworkLightbox } from "@/components/portfolio/artwork-lightbox";
 import type { ShowcaseEntry } from "@/content/showcase";
 
 /** Natural height per unit of width, from the actual imported artwork. */
@@ -117,36 +117,30 @@ export function ShowcaseTile({ project, placement }: {
       : "Visual reference · Not client work";
 
   const media = (
-    <div data-project-media className="group relative isolate w-full overflow-hidden rounded-[14px]">
+    <span data-project-media className="group relative isolate block w-full overflow-hidden rounded-[14px]">
       <Image
         src={originalArtwork[project.image] ?? project.image}
         {...(originalArtwork[project.image] ? {} : { width: 800, height: 1000 })}
         alt={project.imageAlt}
         unoptimized
         sizes={isHome ? "(max-width: 1023px) 100vw, 54vw" : "(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 40vw"}
-        className={`block h-auto w-full transition-transform duration-700 ease-out  motion-reduce:transition-none`}
+        className={`block h-auto w-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none`}
       />
-      <div data-project-overlay className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#66001F]/80 via-[#66001F]/30 to-transparent px-4 pb-4 pt-12 text-brand-cream transition-opacity duration-500 ease-out motion-reduce:transition-none sm:px-5 sm:pb-5 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover:!opacity-100 group-focus-within:!opacity-100 group-focus:!opacity-100">
-        <h3 className="portfolio-serif break-words text-[clamp(1rem,1.35vw,1.55rem)] leading-[1.15] tracking-[-0.025em] transition-transform duration-500 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-4 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">
+      <span data-project-overlay className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#66001F]/80 via-[#66001F]/30 to-transparent px-4 pb-4 pt-12 text-brand-cream transition-opacity duration-500 ease-out motion-reduce:transition-none sm:px-5 sm:pb-5 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover:!opacity-100 group-focus-within:!opacity-100 group-focus:!opacity-100">
+        <span className="block portfolio-serif break-words text-[clamp(1rem,1.35vw,1.55rem)] leading-[1.15] tracking-[-0.025em] transition-transform duration-500 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-4 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">
           {project.title}
-        </h3>
-        <p className="mt-1.5 text-[0.7rem] leading-snug transition-transform duration-500 delay-75 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-3 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">{note}</p>
-      </div>
-    </div>
+        </span>
+        <span className="block mt-1.5 text-[0.7rem] leading-snug transition-transform duration-500 delay-75 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-3 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">{note}</span>
+      </span>
+    </span>
   );
 
   return (
     <article id={project.slug} data-showcase-type={project.type} className="group min-w-0 scroll-mt-28">
-      {isHome ? (
-        <Link href={"/projects#" + project.slug}
-          aria-label={"See " + project.title + " in the project gallery"}
-          className="block focus-visible:outline-offset-4">
+      {isHome ? media : (
+        <ArtworkLightbox project={project} artwork={originalArtwork[project.image]}>
           {media}
-        </Link>
-      ) : (
-        <div tabIndex={0} className="rounded-[14px] focus-visible:outline-offset-4">
-          {media}
-        </div>
+        </ArtworkLightbox>
       )}
     </article>
   );
