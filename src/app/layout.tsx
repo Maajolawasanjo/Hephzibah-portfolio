@@ -9,6 +9,7 @@ const seo = getSeoPublicationState();
 
 export const metadata: Metadata = {
   applicationName: site.brand,
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   title: {
     default: site.brand + " | Brand Identity & Visual Storytelling",
     template: "%s | " + site.brand,
