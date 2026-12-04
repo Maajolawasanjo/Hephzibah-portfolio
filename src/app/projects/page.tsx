@@ -9,6 +9,22 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * Seven tiles form three complete asymmetric rows on wide screens:
+ * 5/7, 4/4/4, and 5/7 columns. No equal-sized card grid or empty final slot.
+ * Portrait-friendly heights keep reference imagery close to its source ratio;
+ * the tiles themselves are filled edge-to-edge.
+ */
+const mosaicTiles = [
+  { span: "lg:col-span-5", media: "aspect-[4/5] lg:aspect-auto lg:h-[38rem]" },
+  { span: "lg:col-span-7", media: "aspect-square lg:aspect-auto lg:h-[38rem]" },
+  { span: "lg:col-span-4", media: "aspect-square lg:aspect-auto lg:h-[25rem]" },
+  { span: "lg:col-span-4", media: "aspect-square lg:aspect-auto lg:h-[25rem]" },
+  { span: "lg:col-span-4", media: "aspect-square lg:aspect-auto lg:h-[25rem]" },
+  { span: "lg:col-span-5", media: "aspect-[4/5] lg:aspect-auto lg:h-[38rem]" },
+  { span: "sm:col-span-2 lg:col-span-7", media: "aspect-square lg:aspect-auto lg:h-[38rem]" },
+] as const;
+
 /** Image-led gallery; preview visuals are replaced through one central content file. */
 export default function ProjectsPage() {
   return (
@@ -29,9 +45,22 @@ export default function ProjectsPage() {
           <span aria-hidden="true">←</span> Featured selection
         </Link>
       </div>
-      <div className="mx-auto grid w-full max-w-[1680px] min-w-0 gap-x-8 gap-y-16 px-6 sm:gap-x-10 sm:gap-y-20 sm:px-10 md:grid-cols-2 lg:gap-x-14 lg:gap-y-24 lg:px-16 xl:gap-y-28 xl:px-24">
+      <div
+        data-gallery-grid
+        className="mx-auto grid w-full max-w-[1680px] min-w-0 grid-cols-1 items-start gap-x-3 gap-y-9 px-6 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 sm:px-10 lg:grid-cols-12 lg:gap-x-4 lg:gap-y-14 lg:px-16 xl:px-24"
+      >
         {showcaseEntries.map((project, index) => (
-          <ShowcaseTile key={project.slug} project={project} index={index + 1} placement="gallery" />
+          <div
+            key={project.slug}
+            className={`min-w-0 ${mosaicTiles[index].span}`}
+          >
+            <ShowcaseTile
+              project={project}
+              index={index + 1}
+              placement="gallery"
+              galleryMediaClass={mosaicTiles[index].media}
+            />
+          </div>
         ))}
       </div>
     </section>
