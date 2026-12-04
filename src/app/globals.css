@@ -508,3 +508,39 @@ html:has(.artwork-lightbox[open]) { overflow: hidden; }
   .artwork-lightbox-next { right: calc(50% - 58px); }
   .artwork-lightbox[open] { padding-bottom: 76px; }
 }
+
+
+/* Cinematic lightbox: overlap two frames, then settle into crisp original artwork. */
+.artwork-lightbox-content { grid-area: 1 / 1; }
+.artwork-lightbox-outgoing { pointer-events: none; }
+@keyframes artwork-cinematic-enter-next {
+  0% { opacity: 0; transform: translateX(22vw) scale(.86) rotateY(-12deg); clip-path: inset(0 0 0 18% round 12px); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; clip-path: inset(0 round 8px); }
+}
+@keyframes artwork-cinematic-enter-prev {
+  0% { opacity: 0; transform: translateX(-22vw) scale(.86) rotateY(12deg); clip-path: inset(0 18% 0 0 round 12px); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; clip-path: inset(0 round 8px); }
+}
+@keyframes artwork-cinematic-exit-next {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateX(-16vw) scale(.86) rotateY(9deg); }
+}
+@keyframes artwork-cinematic-exit-prev {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateX(16vw) scale(.86) rotateY(-9deg); }
+}
+@keyframes artwork-caption-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .artwork-lightbox[open] { perspective: 1400px; overflow: hidden; }
+  .artwork-lightbox[open] .artwork-lightbox-incoming[data-direction="1"] { animation: artwork-cinematic-enter-next 720ms cubic-bezier(.16,1,.3,1) both; }
+  .artwork-lightbox[open] .artwork-lightbox-incoming[data-direction="-1"] { animation: artwork-cinematic-enter-prev 720ms cubic-bezier(.16,1,.3,1) both; }
+  .artwork-lightbox[open] .artwork-lightbox-outgoing[data-direction="1"] { animation: artwork-cinematic-exit-next 500ms cubic-bezier(.4,0,.2,1) both; }
+  .artwork-lightbox[open] .artwork-lightbox-outgoing[data-direction="-1"] { animation: artwork-cinematic-exit-prev 500ms cubic-bezier(.4,0,.2,1) both; }
+  .artwork-lightbox-incoming figcaption { animation: artwork-caption-in 400ms 250ms both; }
+  .artwork-lightbox-nav:active { scale: .92; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork-lightbox-outgoing { display: none; }
+}
