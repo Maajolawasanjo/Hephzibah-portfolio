@@ -29,7 +29,7 @@ export function SelectedWork() {
             </Link>
           </div>
         </div>
-        <div className="grid min-w-0 gap-2">
+        <div className="grid min-w-0 gap-6 px-6 sm:gap-8 sm:px-12 lg:pl-0 lg:pr-[clamp(2rem,5vw,6rem)]">
           {homepageShowcaseEntries.map((project, index) => (
             <ShowcaseTile key={project.slug} project={project} index={index + 1} placement="home" />
           ))}
