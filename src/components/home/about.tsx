@@ -4,7 +4,7 @@ import { aboutContent } from "@/content/about";
 export function About() {
   return (
     <section id="about" aria-labelledby="about-heading"
-      className="grid min-w-0 bg-brand-cream text-brand-burgundy lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[61%_39%]">
+      className="grid min-w-0 bg-brand-cream text-brand-burgundy min-h-screen lg:min-h-screen lg:grid-cols-[61%_39%]">
       <div data-about-manifesto className="flex min-w-0 items-center justify-center px-6 py-20 sm:px-12 sm:py-24 lg:border-r lg:border-brand-burgundy/15 lg:py-28">
         <div className="w-full max-w-[32rem]">
           <p className="mb-4 text-xs font-medium uppercase tracking-wide">(Who am I)</p>
