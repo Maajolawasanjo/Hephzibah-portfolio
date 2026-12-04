@@ -37,9 +37,11 @@ test("full project gallery has eight original visual placeholders and clear stat
       return { titleBottom: title.bottom, imageTop: image.top };
     });
     expect(layout.titleBottom).toBeLessThan(layout.imageTop);
+    // Next/Image defers off-screen artwork until it enters the viewport.
+    await preview.scrollIntoViewIfNeeded();
     await expect.poll(async () => preview.evaluate((img) =>
       (img as HTMLImageElement).complete && (img as HTMLImageElement).naturalWidth > 0
-    )).toBe(true);
+    ), { timeout: 15000 }).toBe(true);
   }
 
   // The project grid has generous gutters and whitespace, not cramped cards.
