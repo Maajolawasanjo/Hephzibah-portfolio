@@ -1,57 +1,20 @@
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { Heading, Text } from "@/components/ui/typography";
 import { getApprovedTestimonials } from "@/content/testimonials";
 
-/**
- * The entire section is withheld until genuine, attributed, authorized
- * testimonials exist. No placeholder endorsement is shown to visitors.
- */
 export function Testimonials() {
   const items = getApprovedTestimonials();
-
-  if (items.length === 0) return null;
-
+  if (!items.length) return null;
   return (
-    <Section
-      id="testimonials"
-      aria-labelledby="testimonials-heading"
-      compact
-    >
+    <Section id="testimonials" aria-labelledby="testimonials-heading" className="border-t border-brand-burgundy/15 bg-brand-cream text-brand-burgundy">
       <Container>
-        <div className="grid gap-8 border-t border-rule pt-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <Text variant="label" muted>
-              08 / Client perspectives
-            </Text>
-          </div>
-          <div className="lg:col-span-8">
-            <Heading id="testimonials-heading" level={2} size="lg">
-              In their words.
-            </Heading>
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
+        <p className="text-center text-xs font-medium uppercase tracking-wide">(Client perspectives)</p>
+        <h2 id="testimonials-heading" className="portfolio-serif mt-5 text-center text-[clamp(3rem,6vw,6rem)] leading-[0.96] tracking-[-0.045em]">In their <em>words.</em></h2>
+        <div className="mt-14 grid gap-12 lg:grid-cols-2">
           {items.map((item) => (
-            <figure
-              key={item.name + item.quote}
-              className="flex flex-col justify-between gap-12 border-t border-rule py-6"
-            >
-              <blockquote>
-                <Text variant="lead">
-                  “{item.quote}”
-                </Text>
-              </blockquote>
-              <figcaption className="border-t border-rule pt-5">
-                <Text variant="small" className="font-semibold">
-                  {item.name}
-                </Text>
-                <Text variant="small" muted>
-                  {item.role}
-                  {item.context ? " · " + item.context : ""}
-                </Text>
-              </figcaption>
+            <figure key={item.name + item.quote} className="border-t border-brand-burgundy/15 pt-7">
+              <blockquote className="portfolio-serif text-[clamp(1.65rem,2.6vw,2.7rem)] leading-snug">“{item.quote}”</blockquote>
+              <figcaption className="mt-6 text-sm leading-relaxed"><span className="font-semibold">{item.name}</span><span className="block opacity-80">{item.role}{item.context ? " · " + item.context : ""}</span></figcaption>
             </figure>
           ))}
         </div>
