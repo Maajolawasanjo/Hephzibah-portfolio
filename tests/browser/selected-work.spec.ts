@@ -17,13 +17,13 @@ test("five visual project previews appear without decorative dividers or invente
   await expect(page.locator("#more-work")).toHaveCount(0);
 });
 
-test("full project gallery has seven supplied references and one temporary preview", async ({ page }) => {
+test("full project gallery has seven supplied images and no empty placeholder", async ({ page }) => {
   await page.goto("/projects");
   await expect(page.getByRole("heading", { level: 1, name: "project gallery." })).toBeVisible();
   const items = page.locator("section article");
-  await expect(items).toHaveCount(8);
+  await expect(items).toHaveCount(7);
   await expect(page.locator("[data-showcase-type='verified-client']")).toHaveCount(3);
-  await expect(page.locator("[data-showcase-type='layout-study']")).toHaveCount(5);
+  await expect(page.locator("[data-showcase-type='layout-study']")).toHaveCount(4);
   await expect(page.locator("section hr")).toHaveCount(0);
   await expect(page.locator("section a[href^='/work/']")).toHaveCount(0);
   for (const article of await items.all()) {
@@ -46,7 +46,7 @@ test("full project gallery has seven supplied references and one temporary previ
 
   // The project grid has generous gutters and whitespace, not cramped cards.
   const spacing = await items.first().evaluate((el) => {
-    const grid = el.parentElement!;
+    const grid = el.closest("section")!.querySelector("[data-gallery-grid]")!;
     const style = getComputedStyle(grid);
     return {
       rowGap: parseFloat(style.rowGap),
@@ -54,9 +54,43 @@ test("full project gallery has seven supplied references and one temporary previ
       leftInset: el.getBoundingClientRect().left,
     };
   });
-  expect(spacing.rowGap).toBeGreaterThanOrEqual(64);
-  expect(spacing.columnGap).toBeGreaterThanOrEqual(32);
+  expect(spacing.rowGap).toBeGreaterThanOrEqual(36);
+  expect(spacing.columnGap).toBeGreaterThanOrEqual(12);
   expect(spacing.leftInset).toBeGreaterThanOrEqual(24);
+  await expect(page.locator("#social-stories")).toHaveCount(0);
+});
+
+test("desktop project gallery is a filled asymmetric three-row mosaic", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/projects");
+  const tileGeometry = await page.locator("[data-gallery-grid] > div").evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const rect = node.getBoundingClientRect();
+      const media = node.querySelector("img")!;
+      const mediaRect = media.getBoundingClientRect();
+      return {
+        top: rect.top,
+        width: rect.width,
+        imageWidth: mediaRect.width,
+        imageHeight: mediaRect.height,
+        objectFit: getComputedStyle(media).objectFit,
+      };
+    })
+  );
+  expect(tileGeometry).toHaveLength(7);
+  const near = (a: number, b: number) => Math.abs(a - b) < 2;
+  expect(near(tileGeometry[0].top, tileGeometry[1].top)).toBe(true);
+  expect(near(tileGeometry[2].top, tileGeometry[3].top)).toBe(true);
+  expect(near(tileGeometry[3].top, tileGeometry[4].top)).toBe(true);
+  expect(near(tileGeometry[5].top, tileGeometry[6].top)).toBe(true);
+  expect(tileGeometry[1].width).toBeGreaterThan(tileGeometry[0].width);
+  expect(tileGeometry[0].width).toBeGreaterThan(tileGeometry[2].width);
+  expect(tileGeometry[6].width).toBeGreaterThan(tileGeometry[5].width);
+  for (const tile of tileGeometry) {
+    expect(tile.objectFit).toBe("cover");
+    expect(tile.imageWidth).toBeGreaterThan(200);
+    expect(tile.imageHeight).toBeGreaterThan(200);
+  }
 });
 
 test("the homepage previews open the matching gallery entry", async ({ page }) => {
@@ -66,7 +100,7 @@ test("the homepage previews open the matching gallery entry", async ({ page }) =
   await expect(page.locator("#synergy")).toBeVisible();
 });
 
-test("all seven uploaded references resolve and the extra gallery slot remains valid", async ({ request }) => {
+test("all seven uploaded references resolve without an empty gallery slot", async ({ request }) => {
   for (const name of [
     "promixrs-merchandise", "synergy-monogram", "shelly-apparel",
     "editorial-wordmark", "campaign-branding", "brand-materials",
@@ -78,8 +112,6 @@ test("all seven uploaded references resolve and the extra gallery slot remains v
     const bytes = await response.body();
     expect(bytes.subarray(4, 12).toString()).toContain("ftypavif");
   }
-  const extra = await request.get("/showcase/social.svg");
-  expect(extra.status()).toBe(200);
 });
 
 test("uploaded reference images map to the correct project categories in both views", async ({ page }) => {
@@ -91,7 +123,6 @@ test("uploaded reference images map to the correct project categories in both vi
     ["campaign-concepts", "campaign-branding"],
     ["brand-materials", "brand-materials"],
     ["visual-stories", "visual-stories"],
-    ["social-stories", "social.svg"],
   ];
   for (const path of ["/", "/projects"]) {
     await page.goto(path);
