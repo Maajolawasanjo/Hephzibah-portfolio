@@ -12,6 +12,7 @@ test("five visual project previews appear without decorative dividers or invente
   await expect(section.locator("a[href^='/projects#']")).toHaveCount(5);
   await expect(section.getByText("Visual reference · Not client work")).toHaveCount(2);
   await expect(section.getByText("Reference image · Original client artwork to follow")).toHaveCount(3);
+  await expect(section.getByText(/^\(0[1-5]\)$/)).toHaveCount(0);
   await expect(section.locator("hr")).toHaveCount(0);
   await expect(section.locator("a[href^='/work/']")).toHaveCount(0);
   await expect(page.locator("#more-work")).toHaveCount(0);
@@ -31,12 +32,17 @@ test("full project gallery has seven supplied images and no empty placeholder", 
     await expect(preview).toHaveAttribute("src", /\/showcase\//);
     await expect(article.getByText(/Reference image · Original client artwork to follow|Visual reference · Not client work|Temporary composition · Artwork to follow/)).toBeVisible();
 
-    const layout = await article.evaluate((el) => {
-      const title = el.querySelector("h3")!.getBoundingClientRect();
-      const image = el.querySelector("img")!.getBoundingClientRect();
-      return { titleBottom: title.bottom, imageTop: image.top };
-    });
-    expect(layout.titleBottom).toBeLessThan(layout.imageTop);
+    const overlay = article.locator("[data-project-overlay]");
+    await preview.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    if (await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)) {
+      await expect(overlay).toHaveCSS("opacity", "0");
+      await preview.hover();
+      await expect(overlay).toHaveCSS("opacity", "1");
+    } else {
+      await expect(overlay).toHaveCSS("opacity", "1");
+    }
+    await expect(article.getByText(/^\(0[1-7]\)$/)).toHaveCount(0);
     // Next/Image defers off-screen artwork until it enters the viewport.
     await preview.scrollIntoViewIfNeeded();
     await expect.poll(async () => preview.evaluate((img) =>
