@@ -7,8 +7,11 @@ import type { ShowcaseEntry } from "@/content/showcase";
  * The full gallery uses an open editorial composition: a separate heading,
  * generous image space, and a quiet authenticity note beneath each project.
  */
-export function ShowcaseTile({ project, index, placement }: {
-  project: ShowcaseEntry; index: number; placement: "home" | "gallery";
+export function ShowcaseTile({ project, index, placement, galleryMediaClass }: {
+  project: ShowcaseEntry;
+  index: number;
+  placement: "home" | "gallery";
+  galleryMediaClass?: string;
 }) {
   const isHome = placement === "home";
   const note = project.imageSource === "temporary-layout"
@@ -22,7 +25,8 @@ export function ShowcaseTile({ project, index, placement }: {
       "group relative isolate w-full overflow-hidden bg-[#F5F0EC]",
       isHome
         ? "aspect-[1.35] min-h-[19rem] sm:aspect-[1.65] lg:aspect-[1.8]"
-        : "aspect-[1.32] sm:aspect-[1.45]",
+        : "rounded-[14px]",
+      !isHome ? (galleryMediaClass ?? "aspect-square") : "",
     ].join(" ")}>
       <Image
         src={project.image}
@@ -30,7 +34,7 @@ export function ShowcaseTile({ project, index, placement }: {
         fill
         unoptimized
         sizes={isHome ? "(max-width: 1023px) 100vw, 54vw" : "(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 40vw"}
-        className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none"
+        className={`${isHome ? "object-contain" : "object-cover"} object-center transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none`}
       />
 
       {isHome && (
