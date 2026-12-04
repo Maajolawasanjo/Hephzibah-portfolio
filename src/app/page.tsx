@@ -1,5 +1,4 @@
 import { About } from "@/components/home/about";
-import { Contact } from "@/components/home/contact";
 import { Hero } from "@/components/home/hero";
 import { Mentorship } from "@/components/home/mentorship";
 import { ProfessionalEducation, ProfessionalExperience, ProfessionalSkills } from "@/components/home/professional-profile";
@@ -28,7 +27,6 @@ export default function HomePage() {
       <Process />
       <Mentorship />
       <Testimonials />
-      <Contact />
     </>
   );
 }
