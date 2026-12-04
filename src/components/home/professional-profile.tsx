@@ -66,3 +66,28 @@ export function ProfessionalSkills() {
     </Section>
   );
 }
+
+/** Compact, date-free education and training index. */
+export function ProfessionalEducation() {
+  return (
+    <Section id="education" compact aria-labelledby="education-heading" className="border-t border-brand-burgundy/15 bg-brand-cream text-brand-burgundy">
+      <Container>
+        <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
+          <div>
+            <p className="mb-5 text-xs font-medium uppercase tracking-wide">(Learning &amp; growth)</p>
+            <h2 id="education-heading" className="portfolio-serif text-[clamp(3rem,5.5vw,6rem)] leading-[0.96] tracking-[-0.045em]">Education <em className="block">&amp; training.</em></h2>
+          </div>
+          <div className="min-w-0 border-t border-brand-burgundy/15">
+            {professionalProfile.learning.map((item) => (
+              <article key={item.institution} className="grid min-w-0 gap-2 border-b border-brand-burgundy/15 py-6 sm:py-8">
+                <p className="text-xs font-medium uppercase tracking-wide opacity-80">{item.status}</p>
+                <h3 className="portfolio-serif text-[clamp(1.8rem,3vw,3rem)] leading-tight tracking-[-0.035em]">{item.institution}</h3>
+                <p className="max-w-[52ch] text-sm leading-relaxed sm:text-base">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}
