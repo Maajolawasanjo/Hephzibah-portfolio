@@ -11,13 +11,15 @@ export function ShowcaseTile({ project, index, placement }: {
   project: ShowcaseEntry; index: number; placement: "home" | "gallery";
 }) {
   const isHome = placement === "home";
-  const note = project.type === "verified-client"
-    ? "Visual preview · Real artwork to follow"
-    : "Layout study · Not client work";
+  const note = project.imageSource === "temporary-layout"
+    ? "Temporary composition · Artwork to follow"
+    : project.type === "verified-client"
+      ? "Reference image · Original client artwork to follow"
+      : "Visual reference · Not client work";
 
   const media = (
     <div className={[
-      "group relative isolate w-full overflow-hidden bg-[#E9D7D8]",
+      "group relative isolate w-full overflow-hidden bg-[#F5F0EC]",
       isHome
         ? "aspect-[1.35] min-h-[19rem] sm:aspect-[1.65] lg:aspect-[1.8]"
         : "aspect-[1.32] sm:aspect-[1.45]",
@@ -28,7 +30,7 @@ export function ShowcaseTile({ project, index, placement }: {
         fill
         unoptimized
         sizes={isHome ? "(max-width: 1023px) 100vw, 54vw" : "(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 40vw"}
-        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
+        className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transition-none"
       />
 
       {isHome && (
