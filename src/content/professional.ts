@@ -53,11 +53,25 @@ export const professionalProfile = {
  */
 export const experienceHighlights = [
   {
+    number: "sage",
+    title: "Sage Academy",
+    industry: "Education & Learning",
+    role: "Graphic Designer & Brand Identity Designer",
+    status: "Present",
+    summary: "I currently work with Sage Academy, shaping its visual identity and designing creative materials for its communications and campaigns.",
+    contributions: [
+      "Designed logos and brand identity elements.",
+      "Created promotional flyers and visual campaign materials.",
+      "Developed consistent branded graphics for the academy.",
+    ],
+    tags: ["Brand Identity", "Graphic Design", "Campaign Design"],
+  },
+  {
     number: "01",
     title: "PROMIXRS",
     industry: "E-commerce Brand",
     role: "Brand Identity Design",
-    icon: "commerce",
+    status: "Client project",
     summary:
       "Created a distinctive visual identity direction for PROMIXRS, an e-commerce brand, with an emphasis on recognition, consistency and customer-facing communication.",
     contributions: [
@@ -74,7 +88,7 @@ export const experienceHighlights = [
     title: "SYNERGY",
     industry: "Technology Company",
     role: "Brand Identity Design",
-    icon: "technology",
+    status: "Client project",
     summary:
       "Developed a modern visual identity direction for SYNERGY, a technology company, with a focus on clarity, professionalism and a recognisable brand presence.",
     contributions: [
@@ -91,7 +105,7 @@ export const experienceHighlights = [
     title: "SHELLY",
     industry: "Clothing Brand",
     role: "Brand Identity Design",
-    icon: "fashion",
+    status: "Client project",
     summary:
       "Created a fashion-focused visual identity direction for SHELLY, a clothing brand, bringing together a memorable brand mark and a consistent visual character.",
     contributions: [
