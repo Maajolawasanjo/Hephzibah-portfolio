@@ -481,3 +481,30 @@ html:has(.artwork-lightbox[open]) { overflow: hidden; }
 @media (max-width: 639px) {
   .artwork-lightbox-image { max-height: 76dvh; }
 }
+
+
+/* Lightbox navigation stays outside the artwork with direction-aware transitions. */
+.artwork-lightbox-nav {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 50px; height: 50px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--brand-cream); color: var(--brand-burgundy);
+  cursor: pointer; transition: background-color 200ms, color 200ms, scale 200ms;
+}
+.artwork-lightbox-prev { left: clamp(1rem,4vw,4rem); }
+.artwork-lightbox-next { right: clamp(1rem,4vw,4rem); }
+.artwork-lightbox-nav:hover { background: var(--brand-burgundy); color: var(--brand-cream); scale: 1.08; }
+.artwork-lightbox-content { max-width: min(calc(100vw - 160px),1200px); }
+@keyframes artwork-next-in { from { opacity: 0; transform: translateX(32px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes artwork-prev-in { from { opacity: 0; transform: translateX(-32px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .artwork-lightbox[open] .artwork-lightbox-content[data-direction="1"] { animation: artwork-next-in 420ms cubic-bezier(.22,1,.36,1) both; }
+  .artwork-lightbox[open] .artwork-lightbox-content[data-direction="-1"] { animation: artwork-prev-in 420ms cubic-bezier(.22,1,.36,1) both; }
+}
+@media (max-width: 639px) {
+  .artwork-lightbox-content { max-width: 100%; }
+  .artwork-lightbox-image { max-height: 68dvh; }
+  .artwork-lightbox-nav { top: auto; bottom: 12px; transform: none; width: 44px; height: 44px; }
+  .artwork-lightbox-prev { left: calc(50% - 58px); }
+  .artwork-lightbox-next { right: calc(50% - 58px); }
+  .artwork-lightbox[open] { padding-bottom: 76px; }
+}
