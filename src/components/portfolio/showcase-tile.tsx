@@ -120,11 +120,11 @@ export function ShowcaseTile({ project, placement }: {
         sizes={isHome ? "(max-width: 1023px) 100vw, 54vw" : "(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 40vw"}
         className={`block h-auto w-full transition-transform duration-700 ease-out  motion-reduce:transition-none`}
       />
-      <div data-project-overlay className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#66001F]/80 via-[#66001F]/30 to-transparent px-5 pb-5 pt-24 text-brand-cream transition-opacity duration-500 ease-out motion-reduce:transition-none sm:px-7 sm:pb-7 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover:!opacity-100 group-focus-within:!opacity-100 group-focus:!opacity-100">
-        <h3 className="portfolio-serif break-words text-[clamp(1.8rem,3vw,3.5rem)] leading-none tracking-[-0.045em] transition-transform duration-500 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-4 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">
+      <div data-project-overlay className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#66001F]/80 via-[#66001F]/30 to-transparent px-4 pb-4 pt-12 text-brand-cream transition-opacity duration-500 ease-out motion-reduce:transition-none sm:px-5 sm:pb-5 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover:!opacity-100 group-focus-within:!opacity-100 group-focus:!opacity-100">
+        <h3 className="portfolio-serif break-words text-[clamp(1rem,1.35vw,1.55rem)] leading-[1.15] tracking-[-0.025em] transition-transform duration-500 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-4 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">
           {project.title}
         </h3>
-        <p className="mt-2 text-xs leading-snug transition-transform duration-500 delay-75 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-3 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">{note}</p>
+        <p className="mt-1.5 text-[0.7rem] leading-snug transition-transform duration-500 delay-75 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-3 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">{note}</p>
       </div>
     </div>
   );
