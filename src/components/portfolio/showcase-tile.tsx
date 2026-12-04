@@ -10,7 +10,7 @@ export function ShowcaseTile({ project, placement, galleryMediaClass }: {
   galleryMediaClass?: string;
 }) {
   const isHome = placement === "home";
-  const note = project.imageSource === "temporary-layout"
+  const note = project.imageSource === "original-artwork" ? project.category : project.imageSource === "temporary-layout"
     ? "Temporary composition · Artwork to follow"
     : project.type === "verified-client"
       ? "Reference image · Original client artwork to follow"
@@ -18,7 +18,7 @@ export function ShowcaseTile({ project, placement, galleryMediaClass }: {
 
   const media = (
     <div data-project-media className={[
-      "group relative isolate w-full overflow-hidden bg-[#F5F0EC]",
+      "group relative isolate w-full overflow-hidden bg-brand-cream",
       isHome
         ? "rounded-[14px] aspect-square sm:aspect-[5/4]"
         : "rounded-[14px]",
@@ -30,7 +30,7 @@ export function ShowcaseTile({ project, placement, galleryMediaClass }: {
         fill
         unoptimized
         sizes={isHome ? "(max-width: 1023px) 100vw, 54vw" : "(max-width: 767px) 100vw, (max-width: 1279px) 45vw, 40vw"}
-        className={`object-cover object-center transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-within:scale-[1.035] motion-reduce:transition-none`}
+        className={`object-contain object-center transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-within:scale-[1.035] motion-reduce:transition-none`}
       />
       <div data-project-overlay className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#66001F]/80 via-[#66001F]/30 to-transparent px-5 pb-5 pt-24 text-brand-cream transition-opacity duration-500 ease-out motion-reduce:transition-none sm:px-7 sm:pb-7 [@media(hover:hover)_and_(pointer:fine)]:opacity-0 group-hover:!opacity-100 group-focus-within:!opacity-100 group-focus:!opacity-100">
         <h3 className="portfolio-serif break-words text-[clamp(1.8rem,3vw,3.5rem)] leading-none tracking-[-0.045em] transition-transform duration-500 ease-out motion-safe:[@media(hover:hover)_and_(pointer:fine)]:translate-y-4 motion-safe:group-hover:!translate-y-0 motion-safe:group-focus-within:!translate-y-0">
