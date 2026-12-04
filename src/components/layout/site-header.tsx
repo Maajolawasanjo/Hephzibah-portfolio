@@ -77,7 +77,7 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
             className="group min-w-0 shrink-0 rounded-[var(--radius-control)]"
             onClick={() => setIsOpen(false)}
           >
-            <span className="block font-display text-[clamp(1.25rem,2vw,1.55rem)] font-semibold leading-none tracking-[-0.055em]">
+            <span className="block font-sans text-[clamp(1.25rem,2vw,1.55rem)] font-semibold leading-none tracking-[-0.055em]">
               {site.brand}
             </span>
             <span className="mt-2 block text-[0.65rem] font-medium uppercase tracking-[0.16em] opacity-80">
