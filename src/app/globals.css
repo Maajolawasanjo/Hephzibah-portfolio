@@ -343,3 +343,21 @@ body::before {
   body::before { display: none; }
   .hero-headline > span:first-child > em { -webkit-text-stroke: 0; }
 }
+
+/* Shared brand scrollbar. Native scrolling and user accessibility stay intact. */
+html {
+  scrollbar-color: var(--brand-burgundy) var(--brand-cream);
+  scrollbar-width: thin;
+}
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: var(--brand-cream); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--brand-burgundy);
+    border: 2px solid var(--brand-cream);
+    border-radius: 999px;
+  }
+}
+@media (forced-colors: active) {
+  html { scrollbar-color: auto; scrollbar-width: auto; }
+}
