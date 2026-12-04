@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShowcaseTile } from "@/components/portfolio/showcase-tile";
+import { ShowcaseTile, getArtworkRatio } from "@/components/portfolio/showcase-tile";
+import type { ShowcaseEntry } from "@/content/showcase";
 import { showcaseEntries } from "@/content/showcase";
 
 export const metadata: Metadata = {
@@ -8,6 +9,23 @@ export const metadata: Metadata = {
   description: "Explore original brand identity, social media designs and event flyers by Hephie Creatives.",
   robots: { index: false, follow: false },
 };
+
+/** Balance unequal-width columns using predicted image heights, not item counts.
+ * Preserve every image and its natural proportions.
+ */
+function balanceColumns(projects: readonly ShowcaseEntry[], widths: number[]) {
+  const columns = widths.map(() => [] as { project: ShowcaseEntry; index: number; ratio: number }[]);
+  const heights = widths.map(() => 0);
+  const items = projects.map((project, index) => ({ project, index, ratio: getArtworkRatio(project) }))
+    .sort((a, b) => b.ratio - a.ratio);
+  for (const item of items) {
+    const next = heights.map((height, column) => height + item.ratio * widths[column] + 0.045);
+    const column = next.indexOf(Math.min(...next));
+    columns[column].push(item);
+    heights[column] = next[column];
+  }
+  return columns.map(column => column.sort((a, b) => a.index - b.index));
+}
 
 export default function ProjectsPage() {
   return (
@@ -34,13 +52,15 @@ export default function ProjectsPage() {
         </nav>
         {Array.from(new Set(showcaseEntries.map(project => project.category))).map(category => {
           const projects = showcaseEntries.filter(project => project.category === category);
+          const widths = projects.length === 2 ? [1.08, 0.92] : [1.14, 0.9, 1.05, 0.91];
+          const columns = balanceColumns(projects, widths);
           return (
             <section key={category} id={category.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="scroll-mt-32 pb-20">
               <h2 className="portfolio-serif mb-8 text-[clamp(2.5rem,5vw,5rem)] italic leading-none">{category}</h2>
               <div data-gallery-grid className={`project-masonry grid items-start gap-3 sm:gap-4 ${projects.length === 2 ? "project-masonry-pair" : ""}`}>
-                {Array.from({ length: projects.length === 2 ? 2 : 4 }, (_, column) => (
+                {columns.map((items, column) => (
                   <div key={column} className="project-masonry-column flex min-w-0 flex-col gap-3 sm:gap-4">
-                    {projects.filter((_, index) => index % (projects.length === 2 ? 2 : 4) === column).map((project, index) => (
+                    {items.map(({ project, index }) => (
                       <ShowcaseTile key={project.slug} project={project} index={index + 1} placement="gallery" />
                     ))}
                   </div>
