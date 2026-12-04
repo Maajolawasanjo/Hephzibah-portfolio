@@ -440,3 +440,14 @@ section.theme-inverse, section.bg-brand-burgundy {
   [data-reveal="heading"][data-reveal-state="visible"] { clip-path: none; }
   .hero-headline > span { animation-fill-mode: backwards; }
 }
+
+/* Editorial masonry: unequal column widths, artwork-defined heights. */
+.project-masonry { grid-template-columns: minmax(0,1fr); }
+.project-masonry [data-project-media] { border-radius: 8px; }
+@media (min-width: 640px) {
+  .project-masonry { grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); }
+}
+@media (min-width: 1024px) {
+  .project-masonry { grid-template-columns: minmax(0,1.14fr) minmax(0,.9fr) minmax(0,1.05fr) minmax(0,.91fr); }
+  .project-masonry-pair { grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); max-width: 780px; }
+}
