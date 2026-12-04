@@ -26,10 +26,8 @@ test("V5 About and Process remain complete and use unboxed editorial layouts", a
   const about = page.locator("#about");
   const process = page.locator("#process");
 
-  await expect(about.getByRole("heading", { level: 2 })).toContainText(
-    "A designer who listens before she creates."
-  );
-  await expect(about.locator("ol > li")).toHaveCount(3);
+  await expect(about.getByRole("heading", { level: 2 })).toHaveAccessibleName("Creativity Purpose Quality");
+  await expect(about.locator("[data-about-biography] p")).toHaveCount(2);
   await expect(process.getByRole("heading", { level: 2, name: "My design process." })).toBeVisible();
   await expect(process.locator("ol > li")).toHaveCount(4);
   await expect(process.locator("ol > li .rounded-full")).toHaveCount(0);
