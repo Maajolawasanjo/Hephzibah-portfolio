@@ -94,10 +94,11 @@ required(
   "Add permitted, optimized original covers and project galleries."
 );
 required(
-  "Satoshi typography source configured",
-  readFileSync(resolve(cwd, "src/app/layout.tsx"), "utf8").includes("api.fontshare.com/v2/css?f[]=satoshi@") &&
-    readFileSync(resolve(cwd, "src/styles/tokens.css"), "utf8").includes('"Satoshi"'),
-  "Use the official Fontshare Satoshi CSS source, verify actual loading on devices, and honor the ITF font license."
+  "Inter and Bodoni Moda typography sources configured",
+  readFileSync(resolve(cwd, "src/app/layout.tsx"), "utf8").includes("family=Inter:wght@") &&
+    readFileSync(resolve(cwd, "src/styles/tokens.css"), "utf8").includes('"Inter"') &&
+    readFileSync(resolve(cwd, "src/styles/tokens.css"), "utf8").includes('"Bodoni Moda"'),
+  "Use the configured Google Fonts stylesheet and verify actual loading on devices."
 );
 required(
   "Confirmed public contact",
