@@ -2,7 +2,7 @@
  * Gallery photography is currently user-supplied visual reference material,
  * not original identity work for the named clients. Retain the verified client
  * titles but make that distinction explicit until actual artwork is provided.
- * The last entry retains an original temporary layout image (7 uploads for 8).
+ * Seven supplied images populate seven gallery tiles; no empty placeholder.
  * Titles / categories / images are replaceable here without changing layout.
  */
 export type ShowcaseEntry = {
@@ -79,15 +79,7 @@ export const showcaseEntries: readonly ShowcaseEntry[] = [
     type: "layout-study",
     imageSource: "supplied-reference",
   },
-  {
-    slug: "social-stories",
-    title: "Social Stories",
-    category: "Social content · Layout preview",
-    image: "/showcase/social.svg",
-    imageAlt: "Original temporary social-design composition reserved for later replacement.",
-    type: "layout-study",
-    imageSource: "temporary-layout",
-  },
+
 ] as const;
 
 export const homepageShowcaseEntries = showcaseEntries.slice(0, 5);
