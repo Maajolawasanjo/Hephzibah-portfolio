@@ -5,7 +5,7 @@ import { showcaseEntries } from "@/content/showcase";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Hephie Creatives' commissioned logo work and an expanding gallery of visual design explorations.",
+  description: "Explore original brand identity, social media designs and event flyers by Hephie Creatives.",
   robots: { index: false, follow: false },
 };
 
@@ -36,30 +36,41 @@ export default function ProjectsPage() {
           project<br />gallery.
         </h1>
         <p className="mt-10 max-w-[53ch] text-base leading-relaxed sm:mt-14 sm:text-lg">
-          A growing collection of logo commissions and visual explorations. Images currently shown are reference previews, not original client artwork.
+          A collection of brand identities, social media campaigns and event designs by Hephie Creatives.
         </p>
         <Link href="/#selected-work"
           className="mt-8 inline-flex min-h-11 items-center gap-3 rounded-full bg-brand-burgundy px-5 py-2 text-sm font-medium text-brand-cream transition-opacity hover:opacity-80">
           <span aria-hidden="true">←</span> Featured selection
         </Link>
       </div>
-      <div
-        data-gallery-grid
-        className="mx-auto grid w-full max-w-[1680px] min-w-0 grid-cols-1 items-start gap-x-3 gap-y-9 px-6 sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 sm:px-10 lg:grid-cols-12 lg:gap-x-4 lg:gap-y-14 lg:px-16 xl:px-24"
-      >
-        {showcaseEntries.map((project, index) => (
-          <div
-            key={project.slug}
-            className={`min-w-0 ${mosaicTiles[index].span}`}
-          >
-            <ShowcaseTile
-              project={project}
-              index={index + 1}
-              placement="gallery"
-              galleryMediaClass={mosaicTiles[index].media}
-            />
-          </div>
-        ))}
+      <div className="mx-auto max-w-[1680px] px-6 sm:px-10 lg:px-16 xl:px-24">
+        <nav aria-label="Project categories" className="flex flex-wrap gap-3 pb-12">
+          {Array.from(new Set(showcaseEntries.map(project => project.category))).map(category => (
+            <a key={category} href={"#" + category.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="rounded-full border border-brand-burgundy/30 px-5 py-3 text-sm hover:bg-brand-burgundy hover:text-brand-cream">{category}</a>
+          ))}
+        </nav>
+        {Array.from(new Set(showcaseEntries.map(project => project.category))).map(category => {
+          const projects = showcaseEntries.filter(project => project.category === category);
+          return (
+            <section key={category} id={category.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="scroll-mt-32 pb-20">
+              <h2 className="portfolio-serif mb-8 text-[clamp(2.5rem,5vw,5rem)] italic leading-none">{category}</h2>
+              <div data-gallery-grid className="grid min-w-0 grid-cols-1 items-start gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-14">
+                {projects.map((project, index) => {
+                  const remaining = projects.length - index;
+                  const tile = mosaicTiles[index % mosaicTiles.length];
+                  const single = remaining === 1 && (index % 7 === 0 || index % 7 === 2 || index % 7 === 5);
+                  const pair = index % 7 === 2 && remaining === 2;
+                  const secondPair = index % 7 === 3 && remaining === 1;
+                  return (
+                    <div key={project.slug} className={`min-w-0 ${single ? "sm:col-span-2 lg:col-span-12" : pair || secondPair ? "lg:col-span-6" : tile.span}`}>
+                      <ShowcaseTile project={project} index={index + 1} placement="gallery" galleryMediaClass={tile.media} />
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </section>
   );
