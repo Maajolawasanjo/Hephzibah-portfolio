@@ -13,7 +13,7 @@ export function Hero() {
         <span aria-hidden="true" className="absolute right-0 top-0 text-xl sm:text-2xl">+</span>
         <span aria-hidden="true" className="absolute bottom-0 left-0 text-xl sm:text-2xl">✣</span>
         <span aria-hidden="true" className="absolute bottom-0 right-0 text-xl sm:text-2xl">⁙</span>
-        <h1 id="hero-heading" className="motion-hero-heading portfolio-serif hero-headline text-[clamp(2.8rem,7.5vw,8.2rem)] leading-[0.86] tracking-[-0.065em]">
+        <h1 id="hero-heading" className="motion-hero-heading portfolio-serif hero-headline text-[clamp(2.8rem,7.5vw,8.2rem)] leading-[0.96] tracking-[-0.045em]">
           <span className="block">hi, I&apos;m <em>Hephzibah</em></span>
           <span className="block">Brand Identity</span>
           <span className="block"><em>Designer</em>.</span>
