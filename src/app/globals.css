@@ -361,3 +361,64 @@ html {
 @media (forced-colors: active) {
   html { scrollbar-color: auto; scrollbar-width: auto; }
 }
+
+
+/* Editorial motion system — transforms and opacity preserve layout geometry. */
+@keyframes editorial-line-in {
+  from { opacity: 0; translate: 0 65%; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; translate: 0 0; clip-path: inset(-15% -5% -15% -5%); }
+}
+@keyframes editorial-symbol-in {
+  from { opacity: 0; scale: .65; rotate: -35deg; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+@keyframes editorial-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes editorial-rule-in { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes editorial-route-accent { from { opacity: .8; scale: 1 1; } to { opacity: 0; scale: 1 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-headline.motion-hero-heading { animation: none; }
+  .hero-headline > span { animation: editorial-line-in 950ms cubic-bezier(.22,1,.36,1) both; }
+  .hero-headline > span:nth-child(1) { animation-delay: 120ms; }
+  .hero-headline > span:nth-child(2) { animation-delay: 280ms; }
+  .hero-headline > span:nth-child(3) { animation-delay: 440ms; }
+  #home span[aria-hidden="true"] { animation: editorial-symbol-in 750ms 650ms both; }
+  [data-hero-glow] { animation: editorial-fade 1500ms both; }
+  #home a[href="/#selected-work"] { animation: editorial-fade 450ms 1250ms both; }
+  header > .layout-container { animation: editorial-fade 550ms both; }
+  [data-reveal-state="visible"] {
+    transition: opacity 650ms cubic-bezier(.22,1,.36,1), transform 800ms cubic-bezier(.22,1,.36,1), clip-path 900ms cubic-bezier(.22,1,.36,1), scale 600ms cubic-bezier(.22,1,.36,1), rotate 600ms cubic-bezier(.22,1,.36,1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal="heading"][data-reveal-state="pending"] { transform: translateY(18px); clip-path: inset(0 0 100% 0); }
+  [data-reveal="heading"][data-reveal-state="visible"] { clip-path: inset(-15% -5% -15% -5%); }
+  [data-reveal="image"][data-reveal-state="pending"] { transform: none; clip-path: inset(0 0 12% 0); }
+  [data-reveal="image"][data-reveal-state="visible"] { clip-path: inset(0 round 14px); }
+  [data-reveal="shape"][data-reveal-state="pending"] { transform: none; scale: .88; rotate: -8deg; }
+  [data-reveal="shape"][data-reveal-state="visible"] { scale: 1; rotate: 0deg; }
+  [data-experience-timeline]::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 1px;
+    background: var(--brand-cream); transform-origin: top;
+    transform: scaleY(var(--timeline-progress, 0)); pointer-events: none;
+  }
+  [data-experience-timeline] > li > span { z-index: 1; transition: background-color 350ms, box-shadow 350ms; }
+  [data-experience-timeline] > li > span[data-motion-reached="true"] { background: var(--brand-cream); }
+  #contact [data-reveal-state="visible"] { transition-delay: var(--reveal-delay, 0ms); }
+  #contact input, #contact textarea { transition: border-color 200ms, background-color 200ms; }
+  #contact input:focus, #contact textarea:focus { border-color: var(--brand-burgundy); background-color: color-mix(in srgb,var(--brand-cream) 80%,transparent); }
+  button[aria-label="Back to top"] { animation: hephie-hero-enter 300ms both; }
+  button[aria-label="Back to top"] svg, #services article span[aria-hidden], #skills article span[aria-hidden], #contact button span { transition: transform 300ms ease; }
+  @media (hover:hover) and (pointer:fine) {
+    #services article:hover span[aria-hidden], #skills article:hover span[aria-hidden], #contact button:hover span { transform: rotate(35deg); }
+    button[aria-label="Back to top"]:hover svg { transform: translateY(-3px); }
+    #toolkit li img { transition: transform 300ms ease; }
+    #toolkit li:hover img { transform: translateY(-5px); }
+    #contact li a { transition: translate 200ms ease, opacity 200ms ease; }
+    #contact li a:hover { translate: 3px 0; }
+  }
+  [data-reveal-state="pending"]:focus-within { opacity: 1; transform: none; clip-path: none; scale: 1; rotate: 0deg; }
+  html[data-route-motion="ready"] main { animation: editorial-fade 350ms both; }
+}
+@media print {
+  [data-reveal-state] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+#contact { scroll-margin-top: 6rem; }
