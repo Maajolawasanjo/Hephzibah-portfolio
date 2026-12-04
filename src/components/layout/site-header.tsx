@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
@@ -75,15 +76,18 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
           <Link
             href="/"
             aria-label={site.brand + " — home"}
-            className="group min-w-0 shrink-0 rounded-[var(--radius-control)]"
+            className="group flex min-w-0 shrink-0 items-center gap-2.5 rounded-[var(--radius-control)]"
             onClick={() => setIsOpen(false)}
           >
+            <Image src="/icon.svg" alt="" width={40} height={40} unoptimized className="h-8 w-8 shrink-0 sm:h-10 sm:w-10" />
+            <div className="min-w-0">
             <span className="block font-sans text-[clamp(1.25rem,2vw,1.55rem)] font-semibold leading-none tracking-[-0.055em]">
               {site.brand}
             </span>
             <span className="mt-2 block text-[0.65rem] font-medium uppercase tracking-[0.16em] opacity-80">
               {site.name}
             </span>
+            </div>
           </Link>
 
           <nav
