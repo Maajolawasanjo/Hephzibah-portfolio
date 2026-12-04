@@ -28,7 +28,7 @@ test("full project gallery has eight original visual placeholders and clear stat
   await expect(page.locator("section a[href^='/work/']")).toHaveCount(0);
   for (const article of await items.all()) {
     const preview = article.locator("img");
-    await expect(preview).toHaveAttribute("src", /\\/showcase\\//);
+    await expect(preview).toHaveAttribute("src", /\/showcase\//);
     await expect(article.getByText(/Visual preview · Real artwork to follow|Layout study · Not client work/)).toBeVisible();
 
     const layout = await article.evaluate((el) => {
