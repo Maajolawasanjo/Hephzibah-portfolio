@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getSeoPublicationState } from "@/lib/seo";
+import { getHomepageSeoState } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const { indexable, url } = getSeoPublicationState();
+  const { indexable, url } = getHomepageSeoState();
 
   if (!indexable || !url) {
     return {
@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: { userAgent: "*", allow: "/", disallow: ["/showcase/references/"] },
     sitemap: new URL("/sitemap.xml", url).toString(),
     host: url.origin,
   };
