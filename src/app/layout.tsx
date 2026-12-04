@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
 import { PersonJsonLd } from "@/components/seo/person-json-ld";
-import { getSeoPublicationState } from "@/lib/seo";
+import { getHomepageSeoState } from "@/lib/seo";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const seo = getSeoPublicationState();
+const seo = getHomepageSeoState();
 
 export const metadata: Metadata = {
   applicationName: site.brand,
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   title: {
-    default: site.brand + " | Brand Identity & Visual Storytelling",
+    default: "Hephie Creatives | Hephzibah Uzorndu, Brand Identity Designer in Lagos",
     template: "%s | " + site.brand,
   },
   description:
-    "Hephie Creatives is the design practice of Hephzibah Uzorndu, a brand identity designer and visual storyteller in Lagos, Nigeria.",
+    "Hephzibah Uzorndu (Hephie Creatives) is a brand identity and graphic designer in Lagos, Nigeria, creating logos, visual identities and social media designs.",
   openGraph: {
     type: "website",
     locale: "en_NG",
     siteName: site.brand,
-    title: site.brand + " | Brand Identity & Visual Storytelling",
+    title: "Hephie Creatives | Hephzibah Uzorndu, Brand Identity Designer in Lagos",
     description: site.tagline,
   },
   twitter: {
     card: "summary",
-    title: site.brand + " | Brand Identity & Visual Storytelling",
+    title: "Hephie Creatives | Hephzibah Uzorndu, Brand Identity Designer in Lagos",
     description: site.tagline,
   },
   robots: seo.indexable
-    ? { index: true, follow: true }
+    ? { index: true, follow: true, noimageindex: true }
     : { index: false, follow: false, nocache: true },
   ...(seo.url
     ? {
