@@ -23,9 +23,9 @@ test("unapproved contact destination cannot collect or submit information", asyn
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 });
 
-test("unified Satoshi type system and premium palette are configured", async ({ page }) => {
+test("unified Inter and Bodoni Moda type system and premium palette are configured", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('link[rel="stylesheet"][href*="api.fontshare.com/v2/css"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="stylesheet"][href*="fonts.googleapis.com/css2"]')).toHaveCount(1);
   const styles = await page.evaluate(() => {
     const computed = getComputedStyle(document.body);
     const root = getComputedStyle(document.documentElement);
@@ -36,8 +36,8 @@ test("unified Satoshi type system and premium palette are configured", async ({ 
       cream: root.getPropertyValue("--brand-cream").trim().toLowerCase(),
     };
   });
-  expect(styles.bodyFont).toContain("Satoshi");
-  expect(styles.displayFont).toContain("Satoshi");
+  expect(styles.bodyFont).toContain("Inter");
+  expect(styles.displayFont).toContain("Bodoni Moda");
   expect(styles.burgundy).toBe("#66001f");
   expect(styles.cream).toBe("#fefcef");
 });
