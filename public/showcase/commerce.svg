@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-label="Original temporary editorial composition for portfolio layout preview"><defs><linearGradient id="photoSky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F0DBDB"/><stop offset=".48" stop-color="#C4A3AA"/><stop offset="1" stop-color="#71455E"/></linearGradient></defs>
+<rect width="1440" height="940" fill="#EDE0D8"/>
+<path d="M0 660L1440 460V940H0Z" fill="#DDC6B9"/>
+<ellipse cx="780" cy="794" rx="590" ry="88" fill="#66001F" opacity=".12"/>
+<g transform="translate(150 105) rotate(-10 350 330)">
+ <rect x="15" y="65" width="575" height="690" rx="22" fill="#66001F" opacity=".16" transform="translate(18 24)"/>
+ <rect x="15" y="65" width="575" height="690" rx="22" fill="#7F2942"/>
+ <rect x="60" y="108" width="485" height="601" rx="8" fill="#FEFCEF"/>
+ <rect x="115" y="175" width="375" height="360" rx="170" fill="#F2E7E0"/>
+ <circle cx="305" cy="349" r="142" fill="#66001F"/>
+ <path d="M236 365l43 42 107-110" fill="none" stroke="#FEFCEF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="302" y="601" fill="#66001F" font-family="Georgia,serif" font-size="54" text-anchor="middle" font-style="italic">form & function</text>
+ <text x="302" y="651" fill="#66001F" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" letter-spacing="8">PACKAGING STUDY</text>
+</g>
+<g transform="translate(770 195) rotate(13 290 300)">
+ <rect x="10" y="80" width="465" height="516" rx="18" fill="#66001F" opacity=".18" transform="translate(22 22)"/>
+ <rect x="10" y="80" width="465" height="516" rx="18" fill="#B77D86"/>
+ <path d="M120 80c0-142 240-142 240 0" fill="none" stroke="#66001F" stroke-width="17"/>
+ <rect x="53" y="127" width="379" height="427" rx="4" fill="#FCF8F2"/>
+ <circle cx="244" cy="320" r="109" fill="#7F2942"/>
+ <circle cx="244" cy="320" r="80" fill="none" stroke="#FEFCEF" stroke-width="2"/>
+ <text x="244" y="333" fill="#FEFCEF" font-family="Georgia,serif" font-size="36" font-style="italic" text-anchor="middle">a little more</text>
+ <text x="244" y="500" fill="#66001F" font-family="Arial,sans-serif" font-size="17" letter-spacing="4" text-anchor="middle">SAMPLE COMPOSITION</text>
+</g>
+<rect x="940" y="820" width="300" height="34" rx="17" fill="#FEFCEF" opacity=".8"/>
+</svg>
