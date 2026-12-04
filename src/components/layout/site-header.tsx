@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
@@ -9,36 +8,17 @@ import { site } from "@/config/site";
 import { siteNavigation } from "@/config/navigation";
 
 /**
- * V5 editorial navigation.
- * The header visually joins the burgundy homepage hero, then returns to the
- * light palette when the visitor reaches the cream portfolio sections.
+ * Editorial navigation on the light brand palette.
  * The menu remains an accessible disclosure rather than a focus-trapping modal.
  */
 export function SiteHeader({ contactReady }: { contactReady: boolean }) {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
   const [isOpen, setIsOpen] = useState(false);
-  const [heroIsVisible, setHeroIsVisible] = useState(true);
   const menuId = useId();
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
-  const inverse = isHome && heroIsVisible;
   const contactHref = contactReady ? "/#contact" : "/#selected-work";
   const contactLabel = contactReady ? "Start a project" : "Explore work";
-
-  useEffect(() => {
-    if (!isHome) return;
-    const hero = document.getElementById("home");
-    if (!hero) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setHeroIsVisible(entry.isIntersecting),
-      { rootMargin: "-96px 0px -65% 0px", threshold: 0 }
-    );
-    observer.observe(hero);
-    return () => observer.disconnect();
-  }, [isHome]);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1024px)");
@@ -87,12 +67,7 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
   return (
     <header
       ref={headerRef}
-      className={[
-        "sticky top-0 z-50 border-b transition-colors duration-300 motion-reduce:transition-none",
-        inverse
-          ? "theme-inverse border-brand-cream/20"
-          : "border-rule bg-brand-cream text-brand-burgundy",
-      ].join(" ")}
+      className="sticky top-0 z-50 bg-brand-cream text-brand-burgundy"
     >
       <Container className="relative">
         <div className="flex min-h-[5.5rem] items-center justify-between gap-5 py-3 sm:min-h-24">
