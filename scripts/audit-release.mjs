@@ -94,9 +94,9 @@ required(
   "Add permitted, optimized original covers and project galleries."
 );
 required(
-  "Inter and Bodoni Moda typography sources configured",
-  readFileSync(resolve(cwd, "src/app/layout.tsx"), "utf8").includes("family=Inter:wght@") &&
-    readFileSync(resolve(cwd, "src/styles/tokens.css"), "utf8").includes('"Inter"') &&
+  "Avenir and Bodoni Moda typography sources configured",
+  readFileSync(resolve(cwd, "src/app/layout.tsx"), "utf8").includes("family=Manrope:wght@") &&
+    readFileSync(resolve(cwd, "src/styles/tokens.css"), "utf8").includes('"Avenir"') &&
     readFileSync(resolve(cwd, "src/styles/tokens.css"), "utf8").includes('"Bodoni Moda"'),
   "Use the configured Google Fonts stylesheet and verify actual loading on devices."
 );
