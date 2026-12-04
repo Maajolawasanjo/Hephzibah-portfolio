@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <div aria-hidden="true" className="h-16 border-b border-brand-burgundy/15 sm:h-24 lg:h-32" />
+      <div aria-hidden="true" className="h-12 border-t border-brand-burgundy/15 sm:h-16 lg:h-24" />
       <SelectedWork />
       <div aria-hidden="true" className="pt-16 sm:pt-24 lg:pt-32">
         <div className="w-full border-t border-brand-burgundy/15" />
