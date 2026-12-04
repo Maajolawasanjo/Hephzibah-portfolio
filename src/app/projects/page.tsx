@@ -9,23 +9,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/**
- * Seven tiles form three complete asymmetric rows on wide screens:
- * 5/7, 4/4/4, and 5/7 columns. No equal-sized card grid or empty final slot.
- * Portrait-friendly heights keep reference imagery close to its source ratio;
- * the tiles themselves are filled edge-to-edge.
- */
-const mosaicTiles = [
-  { span: "lg:col-span-5", media: "aspect-[4/5] lg:aspect-auto lg:h-[38rem]" },
-  { span: "lg:col-span-7", media: "aspect-square lg:aspect-auto lg:h-[38rem]" },
-  { span: "lg:col-span-4", media: "aspect-square lg:aspect-auto lg:h-[25rem]" },
-  { span: "lg:col-span-4", media: "aspect-square lg:aspect-auto lg:h-[25rem]" },
-  { span: "lg:col-span-4", media: "aspect-square lg:aspect-auto lg:h-[25rem]" },
-  { span: "lg:col-span-5", media: "aspect-[4/5] lg:aspect-auto lg:h-[38rem]" },
-  { span: "sm:col-span-2 lg:col-span-7", media: "aspect-square lg:aspect-auto lg:h-[38rem]" },
-] as const;
-
-/** Image-led gallery; preview visuals are replaced through one central content file. */
 export default function ProjectsPage() {
   return (
     <section aria-labelledby="projects-gallery-heading" className="bg-brand-cream pb-24 text-brand-burgundy sm:pb-32">
@@ -54,17 +37,13 @@ export default function ProjectsPage() {
           return (
             <section key={category} id={category.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="scroll-mt-32 pb-20">
               <h2 className="portfolio-serif mb-8 text-[clamp(2.5rem,5vw,5rem)] italic leading-none">{category}</h2>
-              <div data-gallery-grid className="grid min-w-0 grid-cols-1 items-start gap-x-4 gap-y-9 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-14">
-                {projects.map((project, index) => {
-                  const remaining = projects.length - index;
-                  const tile = mosaicTiles[index % mosaicTiles.length];
-                  const single = remaining === 1 && (index % 7 === 0 || index % 7 === 2 || index % 7 === 5);
-                  const pair = index % 7 === 2 && remaining === 2;
-                  const secondPair = index % 7 === 3 && remaining === 1;
-                  return (
-                    <div key={project.slug} className={`min-w-0 ${single ? "sm:col-span-2 lg:col-span-12" : pair || secondPair ? "lg:col-span-6" : tile.span}`}>
-                      <ShowcaseTile project={project} index={index + 1} placement="gallery" galleryMediaClass={tile.media} />
-                    </div>
+              <div data-gallery-grid className={`columns-1 gap-5 sm:columns-2 sm:gap-6 ${category === "Social Media Design" || category === "Church & Event Flyers" ? "lg:columns-3" : ""}`}>
+                {projects.map((project, index) => (
+                  <div key={project.slug} className="mb-5 inline-block w-full break-inside-avoid align-top sm:mb-6">
+                    <ShowcaseTile project={project} index={index + 1} placement="gallery" />
+                  </div>
+                ))}
+              </div>
                   );
                 })}
               </div>
