@@ -21,9 +21,9 @@
   --color-action-text: var(--brand-cream);
 
   /* V5 typography: Nova Grove's scale and rhythm, Hephie's own identity. */
-  /* Inter for functional text; Bodoni Moda for editorial headings. */
+  /* Avenir for functional text; Bodoni Moda for editorial headings. */
   --font-display-stack: "Bodoni Moda", "Bodoni MT", Didot, Georgia, serif;
-  --font-body-stack: "Inter", Arial, sans-serif;
+  --font-body-stack: "Avenir", "Avenir Next", "Manrope", Arial, sans-serif;
   --type-display: clamp(3.25rem, 7vw, 7.25rem);
   --type-heading-xl: clamp(2.875rem, 5.6vw, 5.5rem);
   --type-heading-lg: clamp(2.625rem, 4.8vw, 5.25rem);
