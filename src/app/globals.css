@@ -333,13 +333,13 @@
   mix-blend-mode: multiply;
 }
 .portfolio-serif.hero-headline {
-  font-weight: 900;
-  font-optical-sizing: none;
-  font-variation-settings: "wght" 900, "opsz" 6;
-  -webkit-text-stroke: .028em currentColor;
-  letter-spacing: -.055em;
+  font-weight: 400;
+}
+.hero-headline > span:first-child > em {
+  font-weight: 700;
+  -webkit-text-stroke: .008em currentColor;
 }
 @media (forced-colors: active) {
   .hero-paper::before { display: none; }
-  .portfolio-serif.hero-headline { -webkit-text-stroke: 0; }
+  .hero-headline > span:first-child > em { -webkit-text-stroke: 0; }
 }
