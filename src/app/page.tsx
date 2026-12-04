@@ -14,10 +14,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <div aria-hidden="true" className="h-16 sm:h-24 lg:h-32" />
+      <div aria-hidden="true" className="h-16 border-b border-brand-burgundy/15 sm:h-24 lg:h-32" />
       <SelectedWork />
       <div aria-hidden="true" className="pt-16 sm:pt-24 lg:pt-32">
-        <div className="h-px w-full bg-brand-burgundy/20" />
+        <div className="w-full border-t border-brand-burgundy/15" />
       </div>
       <About />
       <ProfessionalExperience />
