@@ -37,15 +37,14 @@ export default function ProjectsPage() {
           return (
             <section key={category} id={category.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="scroll-mt-32 pb-20">
               <h2 className="portfolio-serif mb-8 text-[clamp(2.5rem,5vw,5rem)] italic leading-none">{category}</h2>
-              <div data-gallery-grid className={`columns-1 gap-5 sm:columns-2 sm:gap-6 ${category === "Social Media Design" || category === "Church & Event Flyers" ? "lg:columns-3" : ""}`}>
-                {projects.map((project, index) => (
-                  <div key={project.slug} className="mb-5 inline-block w-full break-inside-avoid align-top sm:mb-6">
-                    <ShowcaseTile project={project} index={index + 1} placement="gallery" />
+              <div data-gallery-grid className={`project-masonry grid items-start gap-3 sm:gap-4 ${projects.length === 2 ? "project-masonry-pair" : ""}`}>
+                {Array.from({ length: projects.length === 2 ? 2 : 4 }, (_, column) => (
+                  <div key={column} className="project-masonry-column flex min-w-0 flex-col gap-3 sm:gap-4">
+                    {projects.filter((_, index) => index % (projects.length === 2 ? 2 : 4) === column).map((project, index) => (
+                      <ShowcaseTile key={project.slug} project={project} index={index + 1} placement="gallery" />
+                    ))}
                   </div>
                 ))}
-              </div>
-                  );
-                })}
               </div>
             </section>
           );
