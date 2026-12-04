@@ -327,16 +327,16 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: -1;
-  opacity: .23;
+  z-index: 0;
+  opacity: .48;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.55'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
 }
 .portfolio-serif.hero-headline {
-  font-weight: 800;
+  font-weight: 900;
   font-optical-sizing: none;
-  font-variation-settings: "opsz" 16;
-  -webkit-text-stroke: .012em currentColor;
+  font-variation-settings: "wght" 900, "opsz" 6;
+  -webkit-text-stroke: .028em currentColor;
   letter-spacing: -.055em;
 }
 @media (forced-colors: active) {
