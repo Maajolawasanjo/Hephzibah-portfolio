@@ -58,3 +58,14 @@ export function getSeoPublicationState(): SeoPublicationState {
 
   return { indexable, url: indexable ? url : null };
 }
+
+
+/** Public homepage discovery is separate from full case-study launch approval.
+ * Preview deployments remain noindex. The known production alias is canonical
+ * until an approved custom domain is configured.
+ */
+export function getHomepageSeoState(): SeoPublicationState {
+  const url = getApprovedSiteUrl() ?? new URL("https://hephzibah-portfolio-henna.vercel.app");
+  const indexable = process.env.VERCEL_ENV === "production";
+  return { indexable, url: indexable ? url : null };
+}
