@@ -97,6 +97,12 @@ const originalArtwork: Record<string, StaticImageData> = {
 import Link from "next/link";
 import type { ShowcaseEntry } from "@/content/showcase";
 
+/** Natural height per unit of width, from the actual imported artwork. */
+export function getArtworkRatio(project: ShowcaseEntry) {
+  const image = originalArtwork[project.image];
+  return image ? image.height / image.width : 1.25;
+}
+
 /** Image-first cards with titles revealed on interaction. */
 export function ShowcaseTile({ project, placement }: {
   project: ShowcaseEntry;
