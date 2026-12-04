@@ -76,7 +76,7 @@
   }
 
   .type-heading-md {
-    font-family: var(--font-display-stack);
+    font-family: var(--font-body-stack);
     font-size: var(--type-heading-md);
     font-weight: 500;
     line-height: 1.15;
@@ -314,9 +314,9 @@
   }
 }
 
-/* Expressive editorial serif for Selected Work and its gallery only. */
+/* Shared expressive editorial serif. */
 .portfolio-serif {
-  font-family: "Bodoni Moda", "Bodoni MT", Didot, Georgia, serif;
+  font-family: var(--font-display-stack);
   font-weight: 400;
   font-variant-ligatures: common-ligatures;
 }
