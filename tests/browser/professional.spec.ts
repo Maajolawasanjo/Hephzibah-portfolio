@@ -23,7 +23,7 @@ test("unapproved contact destination cannot collect or submit information", asyn
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 });
 
-test("unified Inter and Bodoni Moda type system and premium palette are configured", async ({ page }) => {
+test("unified Avenir and Bodoni Moda type system and premium palette are configured", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator('link[rel="stylesheet"][href*="fonts.googleapis.com/css2"]')).toHaveCount(1);
   const styles = await page.evaluate(() => {
@@ -36,7 +36,7 @@ test("unified Inter and Bodoni Moda type system and premium palette are configur
       cream: root.getPropertyValue("--brand-cream").trim().toLowerCase(),
     };
   });
-  expect(styles.bodyFont).toContain("Inter");
+  expect(styles.bodyFont).toContain("Avenir");
   expect(styles.displayFont).toContain("Bodoni Moda");
   expect(styles.burgundy).toBe("#66001f");
   expect(styles.cream).toBe("#fefcef");
