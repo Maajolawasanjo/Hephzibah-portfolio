@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { site } from "@/config/site";
 import { siteNavigation } from "@/config/navigation";
+import { ScrollControls } from "@/components/layout/scroll-controls";
 
 /**
  * Editorial navigation on the light brand palette.
@@ -157,6 +158,7 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
           </div>
         </nav>
       </Container>
+      <ScrollControls />
     </header>
   );
 }
