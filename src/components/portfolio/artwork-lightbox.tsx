@@ -14,18 +14,21 @@ export function ArtworkLightbox({ project, artwork, children }: {
   const initial = Math.max(0, showcaseEntries.findIndex(item => item.slug === project.slug));
   const [index, setIndex] = useState(initial);
   const [direction, setDirection] = useState(0);
+  const [outgoing, setOutgoing] = useState<number | null>(null);
+  const previous = outgoing === null ? null : showcaseEntries[outgoing];
   const current = showcaseEntries[index] ?? project;
   const total = showcaseEntries.length;
   const move = (step: number) => {
+    setOutgoing(index);
     setDirection(step);
-    setIndex(value => (value + step + total) % total);
+    setIndex((index + step + total) % total);
   };
   const close = () => dialog.current?.close();
   return (
     <>
       <button ref={trigger} type="button" aria-label={"Enlarge " + project.title} aria-haspopup="dialog"
         className="block w-full cursor-zoom-in text-left rounded-[14px] focus-visible:outline-offset-4"
-        onClick={() => { setIndex(initial); setDirection(0); dialog.current?.showModal(); }}>
+        onClick={() => { setIndex(initial); setDirection(0); setOutgoing(null); dialog.current?.showModal(); }}>
         {children}
       </button>
       <dialog ref={dialog} aria-label={current.title + " — enlarged artwork"} className="artwork-lightbox"
@@ -42,7 +45,12 @@ export function ArtworkLightbox({ project, artwork, children }: {
         <button type="button" className="artwork-lightbox-nav artwork-lightbox-prev" aria-label="Previous image" onClick={() => move(-1)}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="m15 5-7 7 7 7" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </button>
-        <figure key={current.slug} data-direction={direction} className="artwork-lightbox-content">
+        {previous && (
+          <figure key={"out-" + previous.slug} aria-hidden="true" data-direction={direction} className="artwork-lightbox-content artwork-lightbox-outgoing">
+            <Image src={previous.image} width={800} height={1000} alt="" unoptimized className="artwork-lightbox-image" />
+          </figure>
+        )}
+        <figure key={current.slug} data-direction={direction} className="artwork-lightbox-content artwork-lightbox-incoming" onAnimationEnd={() => setOutgoing(null)}>
           <Image src={current.slug === project.slug && artwork ? artwork : current.image}
             width={current.slug === project.slug && artwork ? artwork.width : 800}
             height={current.slug === project.slug && artwork ? artwork.height : 1000}
