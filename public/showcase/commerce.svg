@@ -9,7 +9,7 @@
  <rect x="115" y="175" width="375" height="360" rx="170" fill="#F2E7E0"/>
  <circle cx="305" cy="349" r="142" fill="#66001F"/>
  <path d="M236 365l43 42 107-110" fill="none" stroke="#FEFCEF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
- <text x="302" y="601" fill="#66001F" font-family="Georgia,serif" font-size="54" text-anchor="middle" font-style="italic">form & function</text>
+ <text x="302" y="601" fill="#66001F" font-family="Georgia,serif" font-size="54" text-anchor="middle" font-style="italic">form &amp; function</text>
  <text x="302" y="651" fill="#66001F" font-family="Arial,sans-serif" font-size="17" text-anchor="middle" letter-spacing="8">PACKAGING STUDY</text>
 </g>
 <g transform="translate(770 195) rotate(13 290 300)">
