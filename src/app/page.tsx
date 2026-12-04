@@ -14,8 +14,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <About />
       <SelectedWork />
+      <div aria-hidden="true" className="h-px w-full bg-brand-burgundy/20" />
+      <About />
       <ProfessionalExperience />
       <ProfessionalSkills />
       <Toolkit />
