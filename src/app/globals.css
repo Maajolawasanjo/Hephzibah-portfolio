@@ -313,3 +313,10 @@
     background-position: center;
   }
 }
+
+/* Expressive editorial serif for Selected Work and its gallery only. */
+.portfolio-serif {
+  font-family: "Bodoni Moda", "Bodoni MT", Didot, Georgia, serif;
+  font-weight: 400;
+  font-variant-ligatures: common-ligatures;
+}
