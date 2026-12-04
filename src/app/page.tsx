@@ -2,7 +2,6 @@ import { About } from "@/components/home/about";
 import { Contact } from "@/components/home/contact";
 import { Hero } from "@/components/home/hero";
 import { Mentorship } from "@/components/home/mentorship";
-import { MoreWork } from "@/components/home/more-work";
 import { ProfessionalEducation, ProfessionalExperience, ProfessionalSkills } from "@/components/home/professional-profile";
 import { Process } from "@/components/home/process";
 import { SelectedWork } from "@/components/home/selected-work";
@@ -10,7 +9,7 @@ import { Services } from "@/components/home/services";
 import { Testimonials } from "@/components/home/testimonials";
 import { Toolkit } from "@/components/home/toolkit";
 
-/** V3: retain every substantive main section; remove noisy internal subdivisions. */
+/** The former Selected Work and More Work are one image-led chapter, with an extended gallery at /projects. */
 export default function HomePage() {
   return (
     <>
@@ -25,7 +24,6 @@ export default function HomePage() {
       <Process />
       <Mentorship />
       <Testimonials />
-      <MoreWork />
       <Contact />
     </>
   );
