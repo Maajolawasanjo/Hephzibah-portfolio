@@ -29,7 +29,7 @@ export default function ProjectsPage() {
           <span aria-hidden="true">←</span> Featured selection
         </Link>
       </div>
-      <div className="mx-auto grid w-full max-w-[1680px] min-w-0 gap-2 md:grid-cols-2">
+      <div className="mx-auto grid w-full max-w-[1680px] min-w-0 gap-x-8 gap-y-16 px-6 sm:gap-x-10 sm:gap-y-20 sm:px-10 md:grid-cols-2 lg:gap-x-14 lg:gap-y-24 lg:px-16 xl:gap-y-28 xl:px-24">
         {showcaseEntries.map((project, index) => (
           <ShowcaseTile key={project.slug} project={project} index={index + 1} placement="gallery" />
         ))}
