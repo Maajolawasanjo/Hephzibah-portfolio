@@ -51,7 +51,7 @@ test("full project gallery has eight original visual placeholders and clear stat
     return {
       rowGap: parseFloat(style.rowGap),
       columnGap: parseFloat(style.columnGap),
-      leftInset: grid.getBoundingClientRect().left,
+      leftInset: el.getBoundingClientRect().left,
     };
   });
   expect(spacing.rowGap).toBeGreaterThanOrEqual(64);
