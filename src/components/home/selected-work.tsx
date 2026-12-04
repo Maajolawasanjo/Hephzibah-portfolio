@@ -1,96 +1,40 @@
-import { Container } from "@/components/layout/container";
-import { Section } from "@/components/layout/section";
-import { ProjectCard } from "@/components/portfolio/project-card";
-import { Heading, Text } from "@/components/ui/typography";
-import { getPublishedCaseStudy, getSelectedProjects } from "@/content/projects";
-import { experienceHighlights } from "@/content/professional";
+import Link from "next/link";
+import { ShowcaseTile } from "@/components/portfolio/showcase-tile";
+import { homepageShowcaseEntries } from "@/content/showcase";
 
 /**
- * Phase V5.03 — project-led editorial showcase.
- *
- * Verified client logo commissions may be listed as text before artwork is
- * available. Full case studies still require approved images and details.
+ * Open, image-led 46/54 editorial composition from the approved reference.
+ * No decorative rules or inset microcards: five projects on the right and
+ * one large sticky headline on the left.
  */
 export function SelectedWork() {
-  const projects = getSelectedProjects();
-
   return (
-    <Section id="selected-work" aria-labelledby="selected-work-heading">
-      <Container>
-        <div className="grid gap-7 border-t border-rule pt-8 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="min-w-0 lg:col-span-7">
-            <Text variant="label" muted className="mb-7 flex items-center gap-4">
-              <span>01 / Portfolio</span>
-              <span aria-hidden="true" className="h-px w-10 bg-rule" />
-            </Text>
-            <Heading
-              id="selected-work-heading"
-              level={2}
-              size="lg"
-              className="max-w-[13ch]"
-            >
-              Selected work.
-            </Heading>
-          </div>
-          <div className="lg:col-span-5 lg:pb-2">
-            <Text variant="lead" className="max-w-[44ch]">
-              Thoughtful identities, purposeful visuals, and the creative thinking
-              that brings each idea to life.
-            </Text>
+    <section id="selected-work" aria-labelledby="selected-work-heading" className="bg-brand-cream text-brand-burgundy">
+      <div className="mx-auto grid w-full max-w-[1680px] min-w-0 lg:grid-cols-[46%_54%]">
+        <div className="min-w-0 lg:sticky lg:top-24 lg:flex lg:h-[calc(100svh-6rem)] lg:self-start lg:flex-col lg:justify-center">
+          <div className="flex flex-col items-start px-6 pb-11 pt-20 sm:px-12 sm:pb-16 sm:pt-24 lg:px-[clamp(3rem,6.8vw,8rem)] lg:py-0">
+            <span className="text-[0.69rem] font-medium uppercase tracking-[0.09em]">
+              (A selection of visual work)
+            </span>
+            <h2 id="selected-work-heading"
+              className="portfolio-serif mt-7 max-w-[9ch] text-[clamp(4.4rem,8.4vw,9.6rem)] italic leading-[0.78] tracking-[-0.085em] sm:mt-10 lg:mt-12">
+              selected<br />projects
+            </h2>
+            <p className="mt-10 max-w-[26ch] text-xs font-medium uppercase leading-relaxed tracking-[0.04em] sm:mt-12">
+              (Explore the work, one project at a time)
+            </p>
+            <Link href="/projects"
+              className="mt-9 inline-flex min-h-12 items-center gap-4 rounded-full bg-brand-burgundy px-6 py-3 text-sm font-medium text-brand-cream transition-opacity hover:opacity-80 motion-reduce:transition-none">
+              All projects <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
-
-        {projects.length ? (
-          <div className="mt-12 space-y-14 sm:mt-16 lg:mt-20 lg:space-y-24">
-            {projects.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                title={project.title}
-                category={project.category}
-                summary={project.summary}
-                year={project.year}
-                image={project.cover}
-                href={getPublishedCaseStudy(project.slug) ? "/work/" + project.slug : undefined}
-                ratio={project.ratio ?? (index === 0 ? "wide" : "landscape")}
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                priority={false}
-                index={index + 1}
-                layout={index === 0 ? "feature" : "editorial"}
-                reversed={index > 0 && index % 2 === 0}
-                className="border-t border-rule pt-9 sm:pt-12"
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-12 border-t border-rule sm:mt-16">
-            <ol>
-              {experienceHighlights.map((project) => (
-                <li
-                  key={project.title}
-                  className="grid min-w-0 gap-4 border-b border-rule py-8 sm:py-10 lg:grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,0.8fr)] lg:items-center lg:gap-12"
-                >
-                  <Text variant="label" muted>{project.number}</Text>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-[clamp(2rem,4vw,4.75rem)] font-normal leading-[1.06] tracking-[-0.05em]">
-                      {project.title}
-                    </h3>
-                    <Text variant="small" muted className="mt-2">
-                      {project.industry}
-                    </Text>
-                  </div>
-                  <div className="min-w-0">
-                    <Text variant="lead">{project.role}</Text>
-
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <Text variant="small" muted className="mt-7 max-w-[60ch]">
-              Original logo artwork and detailed case studies will be added when available.
-            </Text>
-          </div>
-        )}
-      </Container>
-    </Section>
+        <div className="grid min-w-0 gap-2">
+          {homepageShowcaseEntries.map((project, index) => (
+            <ShowcaseTile key={project.slug} project={project} index={index + 1} placement="home" />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
