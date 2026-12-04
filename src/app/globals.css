@@ -321,14 +321,14 @@
   font-variant-ligatures: common-ligatures;
 }
 
-/* Hero-only tactile paper finish and heavier editorial letterforms. */
-.hero-paper::before {
+/* Global tactile paper finish, independent of page backgrounds and layout. */
+body::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
-  opacity: .48;
+  z-index: 100;
+  opacity: .38;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.55'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
 }
@@ -340,6 +340,6 @@
   -webkit-text-stroke: .008em currentColor;
 }
 @media (forced-colors: active) {
-  .hero-paper::before { display: none; }
+  body::before { display: none; }
   .hero-headline > span:first-child > em { -webkit-text-stroke: 0; }
 }
