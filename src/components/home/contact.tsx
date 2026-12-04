@@ -10,7 +10,7 @@ export function Contact() {
     { label: "WhatsApp", href: site.contact.whatsappHref, symbol: "◌" },
   ];
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="relative isolate overflow-hidden border-t border-brand-burgundy/15 bg-brand-cream px-6 pb-12 pt-20 text-brand-burgundy sm:px-12 lg:min-h-[calc(100svh-6rem)] lg:px-[12%] lg:pt-24">
+    <section id="contact" aria-labelledby="contact-heading" className="relative isolate overflow-hidden border-t border-brand-burgundy/15 bg-brand-cream px-6 pb-28 pt-20 text-brand-burgundy sm:px-12 lg:min-h-[calc(100svh-6rem)] lg:px-[12%] lg:pt-24">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[52%]" style={{background:"radial-gradient(ellipse 40% 100% at 50% 110%, rgba(102,0,31,.96) 0%, rgba(102,0,31,.55) 28%, rgba(102,0,31,.13) 60%, transparent 100%)"}} />
       <div className="relative mx-auto max-w-[54rem] px-5 pb-8 text-center sm:px-12">
         <p className="mb-4 text-xs font-medium uppercase tracking-wide">(Contact details)</p>
