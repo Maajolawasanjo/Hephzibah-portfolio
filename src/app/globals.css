@@ -3,6 +3,12 @@
 
 /* Tailwind v4 utilities map to semantic CSS tokens. */
 @theme inline {
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-royal: var(--brand-royal);
+  --color-brand-lavender: var(--brand-lavender);
+  --color-brand-lilac: var(--brand-lilac);
+  --color-brand-paper: var(--brand-paper);
+  --color-brand-plum: var(--brand-plum);
   --color-brand-burgundy: var(--brand-burgundy);
   --color-brand-cream: var(--brand-cream);
   --color-brand-border: var(--color-line);
@@ -425,7 +431,7 @@ section.theme-inverse, section.bg-brand-burgundy {
   background-color: var(--brand-burgundy);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='darkgrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23darkgrain)' opacity='.76'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 24% 12%, rgba(254,252,239,.12), transparent 65%),
+    radial-gradient(ellipse at 24% 12%, rgba(252,250,255,.12), transparent 65%),
     radial-gradient(ellipse at 85% 88%, rgba(0,0,0,.19), transparent 68%);
   background-blend-mode: overlay, normal, normal;
   background-size: 160px 160px, 100% 100%, 100% 100%;
@@ -461,7 +467,7 @@ section.theme-inverse, section.bg-brand-burgundy {
   overflow: auto;
 }
 .artwork-lightbox[open] { display: grid; place-items: center; }
-.artwork-lightbox::backdrop { background: rgba(24,3,10,.72); backdrop-filter: blur(10px); }
+.artwork-lightbox::backdrop { background: rgba(33,19,44,.82); backdrop-filter: blur(10px); }
 html:has(.artwork-lightbox[open]) { overflow: hidden; }
 .artwork-lightbox-content { margin: 0; min-width: 0; max-width: min(90vw,1200px); }
 .artwork-lightbox-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 80dvh; object-fit: contain; border-radius: 8px; margin-inline: auto; }
@@ -547,3 +553,28 @@ html:has(.artwork-lightbox[open]) { overflow: hidden; }
 
 /* Keep the sticky navbar clean and solid, independent of page texture. */
 header.bg-brand-cream { background-color: var(--brand-cream); background-image: none; }
+
+/* Approved purple identity: preserve the established editorial composition. */
+#home.hero-paper{background-color:var(--brand-lilac);}
+#home .hero-headline em{color:var(--brand-royal);}
+#home span[aria-hidden="true"]{color:var(--brand-royal);}
+#home a[href="/#selected-work"]{color:var(--brand-paper);background:var(--brand-purple);border-radius:999px;padding-inline:1rem;}
+#selected-work{background-color:var(--brand-purple);color:var(--brand-paper);padding-bottom:clamp(2rem,5vw,5rem);}
+#selected-work h2{color:var(--brand-paper);}
+#selected-work a[href="/projects"]{background:var(--brand-lilac);color:var(--brand-purple);}
+#selected-work [data-project-overlay]{color:var(--brand-paper);}
+#about [data-about-biography]{color:var(--brand-plum);}
+#services{background-color:var(--brand-lilac);}
+#services article span[aria-hidden],#skills article span[aria-hidden]{color:var(--brand-royal);}
+#experience [data-experience-timeline]::after{background:var(--brand-lavender);}
+#experience [data-experience-timeline]>li>span[data-motion-reached="true"]{background:var(--brand-lavender);}
+#process .font-display{color:var(--brand-paper);}
+#process ol li>span{color:var(--brand-lavender);}
+#contact{background-color:var(--brand-purple);color:var(--brand-paper);background-image:none;}
+#contact input,#contact textarea{color:var(--brand-paper);border-color:color-mix(in srgb,var(--brand-lavender) 85%,transparent);}
+#contact input::placeholder,#contact textarea::placeholder{color:var(--brand-lilac);opacity:.8;}
+#contact input:focus,#contact textarea:focus{border-color:var(--brand-lavender);background-color:color-mix(in srgb,var(--brand-paper) 8%,transparent);}
+#contact button,#contact a{color:var(--brand-paper);}
+#contact h2 em,#contact h2 span:last-child{color:var(--brand-lilac);}
+#contact :focus-visible,#selected-work :focus-visible{outline-color:var(--brand-lavender);}
+@media (max-width:1279px){header nav[aria-label="Mobile navigation"]:not([hidden]){background:var(--brand-purple);color:var(--brand-paper);padding-inline:1rem;border-radius:0 0 12px 12px;}header nav[aria-label="Mobile navigation"] a.bg-cta{background:var(--brand-lilac);color:var(--brand-purple);}header nav[aria-label="Mobile navigation"] :focus-visible{outline-color:var(--brand-lavender);}}

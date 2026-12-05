@@ -1,6 +1,6 @@
 /*
  * Hephie Creatives — V5 editorial design foundations
- * Two approved brand colors only. All secondary tones are derived from them.
+ * Purple identity — deep purple, royal purple, lavender, lilac and off-white.
  * This stylesheet is the source of truth for styling variables.
  */
 :root {
@@ -8,16 +8,23 @@
   color-scheme: only light;
 
   /* Brand */
-  --brand-burgundy: #66001f;
-  --brand-cream: #fefcef;
+  --brand-purple: #32104f;
+  --brand-royal: #673698;
+  --brand-lavender: #aa7ad9;
+  --brand-lilac: #efe5fa;
+  --brand-paper: #fcfaff;
+  --brand-plum: #21132c;
+  /* Legacy utility aliases preserve existing components and layout. */
+  --brand-burgundy: var(--brand-purple);
+  --brand-cream: var(--brand-paper);
 
   /* Semantic colors (light mode is deliberately the default) */
   --color-page: var(--brand-cream);
   --color-text: var(--brand-burgundy);
-  --color-text-muted: color-mix(in srgb, var(--brand-burgundy) 82%, var(--brand-cream));
-  --color-surface-soft: color-mix(in srgb, var(--brand-burgundy) 4%, var(--brand-cream));
+  --color-text-muted: var(--brand-plum);
+  --color-surface-soft: var(--brand-lilac);
   --color-line: color-mix(in srgb, var(--brand-burgundy) 20%, var(--brand-cream));
-  --color-action: var(--brand-burgundy);
+  --color-action: var(--brand-royal);
   --color-action-text: var(--brand-cream);
 
   /* V5 typography: Nova Grove's scale and rhythm, Hephie's own identity. */

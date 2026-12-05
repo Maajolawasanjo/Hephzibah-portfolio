@@ -18,7 +18,7 @@ export function ContactForm({ recipient }: { recipient: string | null }) {
     window.location.href = buildInquiryMailto(recipient, { name, senderEmail, service: "General enquiry", message });
     setComposerOpened(true);
   }
-  const fieldClass = "motion-field block w-full min-h-11 border-b border-brand-burgundy/45 bg-transparent py-2 text-brand-burgundy placeholder:text-brand-burgundy/45 focus-visible:outline-2";
+  const fieldClass = "motion-field block w-full min-h-11 border-b border-brand-lavender/80 bg-transparent py-2 text-brand-paper placeholder:text-brand-lilac/80 focus-visible:outline-2";
   const labelClass = "block text-sm font-medium";
   return (
     <form onSubmit={onSubmit}>

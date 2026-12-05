@@ -4,7 +4,7 @@ import { serviceDetails } from "@/content/services";
 
 export function Services() {
   return (
-    <Section id="services" aria-labelledby="services-heading" className="bg-brand-cream text-brand-burgundy">
+    <Section id="services" aria-labelledby="services-heading" className="bg-brand-lilac text-brand-purple">
       <Container>
         <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">

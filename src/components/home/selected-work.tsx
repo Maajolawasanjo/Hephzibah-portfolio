@@ -9,7 +9,7 @@ import { homepageShowcaseEntries } from "@/content/showcase";
  */
 export function SelectedWork() {
   return (
-    <section id="selected-work" aria-labelledby="selected-work-heading" className="bg-brand-cream text-brand-burgundy">
+    <section id="selected-work" aria-labelledby="selected-work-heading" className="bg-brand-purple text-brand-paper theme-inverse">
       <div className="mx-auto grid w-full max-w-[1680px] min-w-0 lg:grid-cols-[46%_54%]">
         <div className="min-w-0 lg:sticky lg:top-24 lg:flex lg:h-[calc(100svh-6rem)] lg:self-start lg:flex-col lg:justify-center">
           <div className="flex flex-col items-start px-6 pb-11 pt-20 sm:px-12 sm:pb-16 sm:pt-24 lg:px-[clamp(3rem,6.8vw,8rem)] lg:py-0">
@@ -24,7 +24,7 @@ export function SelectedWork() {
               (Explore the work, one project at a time)
             </p>
             <Link href="/projects"
-              className="mt-9 inline-flex min-h-12 items-center gap-4 rounded-full bg-brand-burgundy px-6 py-3 text-sm font-medium text-brand-cream transition-opacity hover:opacity-80 motion-reduce:transition-none">
+              className="mt-9 inline-flex min-h-12 items-center gap-4 rounded-full bg-brand-lilac px-6 py-3 text-sm font-medium text-brand-purple transition-opacity hover:opacity-80 motion-reduce:transition-none">
               All projects <span aria-hidden="true">↗</span>
             </Link>
           </div>
