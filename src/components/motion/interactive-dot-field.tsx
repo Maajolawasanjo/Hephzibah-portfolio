@@ -28,6 +28,7 @@ export function InteractiveDotField() {
     if (!canvas || !context) return;
 
     const ctx = context;
+    const element: HTMLCanvasElement = canvas;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const dots: Dot[] = [];
@@ -69,15 +70,15 @@ export function InteractiveDotField() {
     }
 
     function resize() {
-      const rect = canvas.getBoundingClientRect();
+      const rect = element.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
 
       width = rect.width;
       height = rect.height;
 
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
+      element.width = Math.round(width * pixelRatio);
+      element.height = Math.round(height * pixelRatio);
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
       const columns = Math.floor(width / DOT_STEP);
@@ -151,7 +152,7 @@ export function InteractiveDotField() {
 
     function onPointerMove(event: PointerEvent) {
       if (!canAnimate || event.pointerType === "touch") return;
-      const rect = canvas.getBoundingClientRect();
+      const rect = element.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
       const closeToCanvas =
@@ -187,7 +188,7 @@ export function InteractiveDotField() {
     }
 
     const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(canvas);
+    resizeObserver.observe(element);
     resize();
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     reducedMotion.addEventListener("change", onMotionPreferenceChange);
