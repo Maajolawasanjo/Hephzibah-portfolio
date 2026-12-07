@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InteractiveDotField } from "@/components/motion/interactive-dot-field";
 
 /** Full-height typographic hero with a soft brand-colour glow. */
 export function Hero() {
@@ -8,6 +9,7 @@ export function Hero() {
       <div aria-hidden="true" data-hero-glow
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[55%]"
         style={{ background: "radial-gradient(ellipse 40% 100% at 50% 105%, rgba(103,54,152,.85) 0%, rgba(170,122,217,.65) 30%, rgba(170,122,217,.22) 62%, transparent 100%)" }} />
+      <InteractiveDotField />
       <div className="relative z-10 w-full max-w-[62rem] px-3 py-10 text-center sm:px-12 sm:py-16">
         <span aria-hidden="true" className="absolute left-0 top-0 text-xl sm:text-2xl">✦</span>
         <span aria-hidden="true" className="absolute right-0 top-0 text-xl sm:text-2xl">+</span>
