@@ -17,9 +17,9 @@ test("professional categories have fuller dedicated pages, not homepage duplicat
   await expect(page.getByText("NUTM", { exact: true })).toBeVisible();
 
   await page.goto("/expertise");
-  await expect(page.getByText("Adobe Photoshop")).toBeVisible();
-  await expect(page.getByText("Adobe Illustrator")).toBeVisible();
-  await expect(page.getByText("PixelLab")).toBeVisible();
+  await expect(page.locator("#toolkit").getByRole("heading", { name: "Adobe Photoshop" })).toBeVisible();
+  await expect(page.locator("#toolkit").getByRole("heading", { name: "Adobe Illustrator" })).toBeVisible();
+  await expect(page.locator("#toolkit").getByRole("heading", { name: "PixelLab" })).toBeVisible();
 });
 
 test("expertise categories change the detail panel without changing routes", async ({ page }) => {
