@@ -44,7 +44,7 @@ export function ScrollControls() {
   return (
     <>
       <div aria-hidden="true" data-scroll-progress className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-brand-burgundy/10">
-        <div ref={bar} className="h-full w-full origin-left bg-brand-burgundy" style={{ transform: "scaleX(0)" }} />
+        <div ref={bar} className="h-full w-full origin-left bg-brand-lavender" style={{ transform: "scaleX(0)" }} />
       </div>
       {showTop && (
         <button type="button" onClick={backToTop} aria-label="Back to top" title="Back to top"

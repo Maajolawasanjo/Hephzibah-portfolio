@@ -1,31 +1,34 @@
 /*
  * Hephie Creatives — V5 editorial design foundations
- * Purple identity — deep purple, royal purple, lavender, lilac and off-white.
+ * Charcoal-purple night identity — plum-black canvas, lavender accents and ivory type.
  * This stylesheet is the source of truth for styling variables.
  */
 :root {
-  /* Preserve the authored light palette even when browser dark mode is enabled. */
-  color-scheme: only light;
+  /* Native browser controls use the same dark colour scheme as the site. */
+  color-scheme: dark;
 
   /* Brand */
-  --brand-purple: #32104f;
-  --brand-royal: #673698;
-  --brand-lavender: #aa7ad9;
-  --brand-lilac: #efe5fa;
-  --brand-paper: #fcfaff;
-  --brand-plum: #21132c;
-  /* Legacy utility aliases preserve existing components and layout. */
-  --brand-burgundy: var(--brand-purple);
-  --brand-cream: var(--brand-paper);
+  --brand-night: #100b18;
+  --brand-purple: #140e20;
+  --brand-surface: #1d142b;
+  --brand-elevated: #281b39;
+  --brand-royal: #bb8edb;
+  --brand-lavender: #d0afea;
+  --brand-lilac: #21172f;
+  --brand-paper: #f8f2ff;
+  --brand-plum: #d3c3e1;
+  /* The older utility names remain as semantic dark/light aliases. */
+  --brand-burgundy: var(--brand-paper);
+  --brand-cream: var(--brand-night);
 
-  /* Semantic colors (light mode is deliberately the default) */
-  --color-page: var(--brand-cream);
-  --color-text: var(--brand-burgundy);
+  /* Dark surfaces and high-contrast ivory text on every route. */
+  --color-page: var(--brand-night);
+  --color-text: var(--brand-paper);
   --color-text-muted: var(--brand-plum);
-  --color-surface-soft: var(--brand-lilac);
-  --color-line: color-mix(in srgb, var(--brand-burgundy) 20%, var(--brand-cream));
-  --color-action: var(--brand-royal);
-  --color-action-text: var(--brand-cream);
+  --color-surface-soft: var(--brand-surface);
+  --color-line: color-mix(in srgb, var(--brand-lavender) 23%, var(--brand-night));
+  --color-action: var(--brand-lavender);
+  --color-action-text: var(--brand-night);
 
   /* V5 typography: Nova Grove's scale and rhythm, Hephie's own identity. */
   /* Avenir for functional text; Bodoni Moda for editorial headings. */
@@ -80,15 +83,15 @@
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Explicit inverted sections, NOT automatic OS/browser dark mode. */
+/* Inverse editorial chapters stay dark, but rise one tone above the page. */
 .theme-inverse {
-  --color-page: var(--brand-burgundy);
-  --color-text: var(--brand-cream);
-  --color-text-muted: color-mix(in srgb, var(--brand-cream) 82%, var(--brand-burgundy));
-  --color-surface-soft: color-mix(in srgb, var(--brand-cream) 7%, var(--brand-burgundy));
-  --color-line: color-mix(in srgb, var(--brand-cream) 28%, var(--brand-burgundy));
-  --color-action: var(--brand-cream);
-  --color-action-text: var(--brand-burgundy);
+  --color-page: var(--brand-surface);
+  --color-text: var(--brand-paper);
+  --color-text-muted: var(--brand-plum);
+  --color-surface-soft: var(--brand-elevated);
+  --color-line: color-mix(in srgb, var(--brand-lavender) 25%, var(--brand-surface));
+  --color-action: var(--brand-lavender);
+  --color-action-text: var(--brand-night);
   background: var(--color-page);
   color: var(--color-text);
 }
