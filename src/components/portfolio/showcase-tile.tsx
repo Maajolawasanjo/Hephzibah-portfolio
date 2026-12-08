@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import artwork0 from "../../../public/projects/633f9e01d_shelly.jpg";
 import artwork1 from "../../../public/projects/3fe964602_humble.jpg";
 import artwork2 from "../../../public/projects/2c4f24bf9_joseane.jpg";
@@ -138,7 +139,11 @@ export function ShowcaseTile({ project, placement, collection }: {
 
   return (
     <article id={project.slug} data-showcase-type={project.type} className="group min-w-0 scroll-mt-28">
-      {isHome ? media : (
+      {isHome ? (
+        <Link href={"/projects/" + project.slug} aria-label={"View " + project.title + " project"} className="block rounded-[14px] focus-visible:outline-offset-4">
+          {media}
+        </Link>
+      ) : (
         <ArtworkLightbox project={project} artwork={originalArtwork[project.image]} collection={collection}>
           {media}
         </ArtworkLightbox>
