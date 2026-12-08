@@ -82,9 +82,20 @@ export function ProjectIndex() {
     const hash = decodeURIComponent(window.location.hash.slice(1));
     if (hash && portfolioProjects.some((project) =>
       project.slug === hash || project.artwork.some((item) => item.slug === hash))) {
-      setVisibleCount(portfolioProjects.length);
+      const frame = window.requestAnimationFrame(() => setVisibleCount(portfolioProjects.length));
+      return () => window.cancelAnimationFrame(frame);
     }
   }, []);
+
+  useEffect(() => {
+    if (visibleCount !== portfolioProjects.length) return;
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    if (!hash) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(hash)?.scrollIntoView({ block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [visibleCount]);
 
   const shown = filtered.slice(0, visibleCount);
   const left = shown.filter((_, i) => i % 2 === 0);
