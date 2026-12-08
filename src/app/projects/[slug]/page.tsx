@@ -27,7 +27,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!project) notFound();
 
   return (
-    <main className="bg-brand-cream pb-28 text-brand-purple">
+    <div className="bg-brand-cream pb-28 text-brand-purple">
       <div className="mx-auto w-full max-w-[1200px] px-6 pb-16 pt-20 sm:px-12 sm:pb-24 sm:pt-28">
         <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium transition-opacity hover:opacity-65">
           <span aria-hidden="true">←</span> Back to all projects
@@ -68,6 +68,6 @@ export default async function ProjectDetailPage({ params }: Props) {
         <Link href="/projects" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-brand-purple/30 px-6 py-2.5 text-sm">← All projects</Link>
         <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-purple px-6 py-2.5 text-sm text-brand-paper">Discuss a project <span aria-hidden="true">↗</span></Link>
       </div>
-    </main>
+    </div>
   );
 }
