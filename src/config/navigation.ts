@@ -1,14 +1,12 @@
 export type NavigationItem = { label: string; href: string };
 
-/** Navigation follows the homepage section order. */
+/** Dedicated routes: home previews content; category pages provide the detail. */
 export const siteNavigation: readonly NavigationItem[] = [
-  { label: "Work", href: "/#selected-work" },
-  { label: "About", href: "/#about" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Tools", href: "/#toolkit" },
-  { label: "Services", href: "/#services" },
-  { label: "Education", href: "/#education" },
-  { label: "Process", href: "/#process" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Work", href: "/projects" },
+  { label: "Expertise", href: "/expertise" },
+  { label: "Experience", href: "/experience" },
+  { label: "Education", href: "/education" },
+  { label: "Services", href: "/services" },
 ];
