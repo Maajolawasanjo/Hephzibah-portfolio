@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function EducationPage() {
   return (
     <>
-      <InteriorHeading eyebrow="Learning and growth" title="Education." description="The learning experiences that form part of my creative journey, presented without unverified dates or credentials." />
+      <InteriorHeading eyebrow="Learning and growth" title="Education." description="The places I have studied, the lessons I keep exploring and the curiosity that informs my creative work." />
       <ProfessionalEducation />
       <section className="bg-brand-lilac px-6 py-24 text-brand-purple sm:px-12">
         <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-2">
