@@ -19,6 +19,7 @@ export function Services() {
                   <span aria-hidden="true" className="shrink-0 pt-2 text-xl">✦</span>
                 </div>
                 <p className="mt-4 max-w-[52ch] text-base leading-relaxed">{service.summary}</p>
+                <p className="mt-4 max-w-[52ch] text-sm leading-relaxed opacity-85"><span className="font-semibold">Best suited for:</span> {service.suitableFor}</p>
                 <p className="mt-4 text-xs leading-relaxed opacity-80">{service.possibleDeliverables.join(" · ")}</p>
               </article>
             ))}
