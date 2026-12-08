@@ -4,20 +4,22 @@ import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, type ReactNode } from "react";
 import { showcaseEntries, type ShowcaseEntry } from "@/content/showcase";
 
-export function ArtworkLightbox({ project, artwork, children }: {
+export function ArtworkLightbox({ project, artwork, children, collection }: {
   project: ShowcaseEntry;
   artwork?: StaticImageData;
   children: ReactNode;
+  collection?: readonly ShowcaseEntry[];
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const initial = Math.max(0, showcaseEntries.findIndex(item => item.slug === project.slug));
+  const entries = collection ?? showcaseEntries;
+  const initial = Math.max(0, entries.findIndex(item => item.slug === project.slug));
   const [index, setIndex] = useState(initial);
   const [direction, setDirection] = useState(0);
   const [outgoing, setOutgoing] = useState<number | null>(null);
-  const previous = outgoing === null ? null : showcaseEntries[outgoing];
-  const current = showcaseEntries[index] ?? project;
-  const total = showcaseEntries.length;
+  const previous = outgoing === null ? null : entries[outgoing];
+  const current = entries[index] ?? project;
+  const total = entries.length;
   const move = (step: number) => {
     setOutgoing(index);
     setDirection(step);
