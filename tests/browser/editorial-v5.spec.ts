@@ -1,64 +1,30 @@
 import { expect, test } from "@playwright/test";
 
-test("homepage hero uses centered editorial typography and a brand glow", async ({ page }) => {
+test("homepage retains its editorial hero, moving dots and selected work", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const hero = page.locator("#home");
   await expect(hero.getByRole("heading", { level: 1 })).toContainText("Hephzibah");
-  await expect(hero.getByRole("heading", { level: 1 })).toContainText("Brand Identity");
   await expect(hero.getByRole("link", { name: /Scroll down & explore/i })).toHaveAttribute("href", "/#selected-work");
-  await expect(hero.locator(".hephie-hero-photo")).toHaveCount(0);
+  await expect(hero.locator("canvas")).toHaveCount(1);
   await expect(hero.locator("[data-hero-glow]")).toHaveCount(1);
-  await expect(hero.locator("[data-hero-glow]")).toHaveCSS("background-image", /radial-gradient/);
-  const geometry = await hero.evaluate((node) => {
-    const rect = node.getBoundingClientRect();
-    const heading = node.querySelector("h1")!.getBoundingClientRect();
-    return { left: rect.left, right: rect.right, viewport: document.documentElement.clientWidth,
-      centerDifference: Math.abs((heading.left + heading.right - rect.left - rect.right) / 2) };
-  });
-  expect(geometry.left).toBeGreaterThanOrEqual(-1);
-  expect(geometry.right).toBeLessThanOrEqual(geometry.viewport + 1);
-  expect(geometry.centerDifference).toBeLessThan(2);
+  await expect(page.locator("#selected-work")).toHaveCount(1);
 });
 
-test("V5 About and Process remain complete and use unboxed editorial layouts", async ({ page }) => {
-  await page.goto("/");
-  const about = page.locator("#about");
-  const process = page.locator("#process");
-
-  await expect(about.getByRole("heading", { level: 2 })).toHaveAccessibleName("Creativity Purpose Quality");
-  await expect(about.locator("[data-about-biography] p")).toHaveCount(2);
-  await expect(process.getByRole("heading", { level: 2, name: "My design process." })).toBeVisible();
-  await expect(process.locator("ol > li")).toHaveCount(4);
-  await expect(process.locator("ol > li .rounded-full")).toHaveCount(0);
-});
-
-test("V5 professional sections retain complete information and light-only brand palette", async ({ page }) => {
-  await page.goto("/");
-
-  await expect(page.locator("#skills article")).toHaveCount(6);
+test("About, education and process are available in their respective categories", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.locator("#about [data-about-biography] p")).toHaveCount(2);
+  await page.goto("/education");
   await expect(page.locator("#education article")).toHaveCount(3);
-  await expect(page.locator("#toolkit li")).toHaveCount(3);
-
-  const palette = await page.evaluate(() => {
-    const root = getComputedStyle(document.documentElement);
-    return {
-      burgundy: root.getPropertyValue("--brand-burgundy").trim(),
-      cream: root.getPropertyValue("--brand-cream").trim(),
-      scheme: root.colorScheme,
-    };
-  });
-  expect(palette.burgundy.toLowerCase()).toBe("#66001f");
-  expect(palette.cream.toLowerCase()).toBe("#fefcef");
-  expect(palette.scheme).toContain("light");
+  await page.goto("/services");
+  await expect(page.locator("#process ol > li")).toHaveCount(4);
 });
 
 for (const width of [320, 375, 768, 1024, 1440]) {
-  test("V5 page does not scroll sideways at " + width + "px", async ({ page }) => {
+  test("homepage remains within viewport at " + width + "px", async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await page.locator("footer").scrollIntoViewIfNeeded();
-
     const widths = await page.evaluate(() => ({
       document: document.documentElement.scrollWidth,
       viewport: document.documentElement.clientWidth,

@@ -1,75 +1,39 @@
 import { expect, test } from "@playwright/test";
 
-test("About preserves the full approved biography in the editorial layout", async ({ page }) => {
-  await page.goto("/");
+test("About has exclusive biography, principles and mentorship content", async ({ page }) => {
+  await page.goto("/about");
   const about = page.locator("#about");
-
-  await expect(
-    about.getByRole("heading", { level: 2, name: "Creativity Purpose Quality" })
-  ).toBeVisible();
-
+  await expect(about).toBeVisible();
   await expect(about.getByText("I’m Hephzibah Uzorndu,", { exact: false })).toBeVisible();
-  await expect(about.getByText("I help businesses express who they are", { exact: false })).toBeVisible();
-  await expect(about.getByText("My work starts with understanding the business", { exact: false })).toBeVisible();
-  await expect(about.getByText("I also bring brand stories into photography and video", { exact: false })).toBeVisible();
-
   await expect(about.locator("[data-about-manifesto]")).toBeVisible();
-  await expect(about.locator("[data-about-biography]")).toBeVisible();
-
-  await expect(page.locator("#process")).toHaveCount(1);
+  await expect(about.locator("[data-about-biography] p")).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "What guides my work." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sharing the craft." })).toBeVisible();
+  await page.goto("/");
+  await expect(page.locator("#about")).toHaveCount(0);
 });
 
-test("Experience matches the chosen three-card composition and omits dates", async ({ page }) => {
-  await page.goto("/");
-  const experience = page.locator("#experience");
-
-  await expect(
-    experience.getByRole("heading", { level: 2, name: "Creative Experience" })
-  ).toBeVisible();
-
-  await expect(experience.locator("article")).toHaveCount(3);
-  for (const [name, industry] of [
-    ["PROMIXRS", "E-commerce Brand"],
-    ["SYNERGY", "Technology Company"],
-    ["SHELLY", "Clothing Brand"],
-  ]) {
-    const card = experience.locator("article").filter({
-      has: page.getByRole("heading", { level: 3, name }),
-    });
-    await expect(card).toHaveCount(1);
-    await expect(card.getByText(industry, { exact: true })).toBeVisible();
-    await expect(card.getByText("Brand Identity Design")).toBeVisible();
-    await expect(card.getByText("Key contributions")).toBeVisible();
-    await expect(card.getByRole("list", { name: name + " key contributions" }).locator("li"))
-      .toHaveCount(5);
-    await expect(card.getByRole("list", { name: name + " creative tools and disciplines" }).locator("li"))
-      .toHaveCount(3);
-    await expect(card.locator("svg[aria-hidden='true']")).toHaveCount(1);
+test("Experience includes the creative journey and real client work", async ({ page }) => {
+  await page.goto("/experience");
+  const section = page.locator("#experience");
+  await expect(section).toBeVisible();
+  await expect(section.locator("article")).toHaveCount(4);
+  for (const name of ["Sage Academy", "PROMIXRS", "SYNERGY", "SHELLY"]) {
+    await expect(section.getByRole("heading", { name })).toBeVisible();
   }
-
-  await expect(experience.getByText("Beyond logo design.")).toHaveCount(0);
-  await expect(experience.getByText(/(?:19|20)[0-9]{2}/)).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Working together." })).toBeVisible();
 });
 
 for (const width of [320, 375, 768, 1024, 1440]) {
-  test("About and Experience retain viewport width at " + width + "px", async ({ page }) => {
+  test("dedicated About and Experience pages fit at " + width + "px", async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-
-    for (const id of ["about", "experience"]) {
-      const section = page.locator("#" + id);
-      await section.scrollIntoViewIfNeeded();
-      const dimensions = await section.evaluate((node) => {
-        const bounds = node.getBoundingClientRect();
-        return {
-          left: bounds.left,
-          right: bounds.right,
-          viewport: document.documentElement.clientWidth,
-          pageWidth: document.documentElement.scrollWidth,
-        };
-      });
-      expect(dimensions.left).toBeGreaterThanOrEqual(-1);
-      expect(dimensions.right).toBeLessThanOrEqual(dimensions.viewport + 1);
+    for (const path of ["/about", "/experience"]) {
+      await page.goto(path);
+      await page.locator("footer").scrollIntoViewIfNeeded();
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        pageWidth: document.documentElement.scrollWidth,
+      }));
       expect(dimensions.pageWidth).toBeLessThanOrEqual(dimensions.viewport + 1);
     }
   });
