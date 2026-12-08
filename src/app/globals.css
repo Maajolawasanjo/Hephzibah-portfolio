@@ -709,3 +709,17 @@ html { scrollbar-color: #684784 var(--brand-night); }
   body { background-image: none; }
   main [class*="border-brand-purple"], main [class*="border-brand-cream"] { border-color: CanvasText; }
 }
+
+/* Dark-canvas details: the old paper grain does not wash out the surfaces. */
+main section.bg-brand-cream { background-image: none; }
+main section.bg-brand-burgundy,
+main section.theme-inverse {
+  background-image: radial-gradient(ellipse at 82% 14%, rgba(120,76,160,.12), transparent 57%);
+  background-blend-mode: normal;
+}
+@media (max-width: 1279px) {
+  header nav[aria-label="Mobile navigation"]:not([hidden]) a.bg-cta {
+    background: var(--brand-lavender);
+    color: var(--brand-night);
+  }
+}

@@ -24,7 +24,7 @@ export function ProfessionalExperience() {
               const current = experience.status === "Present";
               return (
                 <li key={experience.number} className="relative min-w-0 pb-12 last:pb-0 sm:pb-16">
-                  <span aria-hidden="true" className={`absolute left-[-1.75rem] top-2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border border-brand-cream sm:left-[-3rem] ${current ? "bg-brand-cream ring-4 ring-brand-cream/20" : "bg-brand-burgundy"}`} />
+                  <span aria-hidden="true" className={`absolute left-[-1.75rem] top-2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border border-brand-cream sm:left-[-3rem] ${current ? "bg-brand-lavender ring-4 ring-brand-lavender/20" : "bg-[var(--brand-surface)]"}`} />
                   <article className="min-w-0">
                     <p className="text-xs font-medium uppercase tracking-[0.1em]">{current ? "Present · Current role" : experience.status}</p>
                     <h3 className="portfolio-serif mt-3 break-words text-[clamp(2.5rem,4vw,4.5rem)] leading-[1.02] tracking-[-0.045em]">{experience.title}</h3>
