@@ -16,10 +16,10 @@ export function Contact() {
         <p className="mb-4 text-xs font-medium uppercase tracking-wide">(Contact details)</p>
         <span aria-hidden="true" className="absolute left-0 top-[30%] text-xl">✦</span>
         <span aria-hidden="true" className="absolute right-0 top-[30%] text-xl">+</span>
-        <h2 id="contact-heading" className="portfolio-serif text-[clamp(3rem,6.5vw,7rem)] italic leading-[0.96] tracking-[-0.055em]">
+        <h1 id="contact-heading" className="portfolio-serif text-[clamp(3rem,6.5vw,7rem)] italic leading-[0.96] tracking-[-0.055em]">
           <span className="block">let&apos;s create</span>
           <span className="block">something together</span>
-        </h2>
+        </h1>
         <span aria-hidden="true" className="absolute bottom-0 left-0 text-xl">✣</span>
         <span aria-hidden="true" className="absolute bottom-0 right-0 text-xl">⁙</span>
       </div>
