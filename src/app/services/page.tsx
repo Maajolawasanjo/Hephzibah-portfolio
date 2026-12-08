@@ -17,7 +17,7 @@ export default function ServicesPage() {
       <Process />
       <section className="bg-brand-cream px-6 py-20 text-center text-brand-purple sm:px-12">
         <h2 className="portfolio-serif text-[clamp(2.8rem,5vw,5rem)]">Have a project in <em>mind?</em></h2>
-        <p className="mx-auto mt-5 max-w-[48ch] leading-relaxed">Share the vision and let's explore the right direction for your brand.</p>
+        <p className="mx-auto mt-5 max-w-[48ch] leading-relaxed">Share the vision and let&apos;s explore the right direction for your brand.</p>
         <Link href="/contact" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-brand-purple px-7 py-3 text-sm text-brand-paper">Start a conversation ↗</Link>
       </section>
     </>
