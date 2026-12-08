@@ -104,10 +104,11 @@ export function getArtworkRatio(project: ShowcaseEntry) {
 }
 
 /** Image-first cards with titles revealed on interaction. */
-export function ShowcaseTile({ project, placement }: {
+export function ShowcaseTile({ project, placement, collection }: {
   project: ShowcaseEntry;
   index: number;
   placement: "home" | "gallery";
+  collection?: readonly ShowcaseEntry[];
 }) {
   const isHome = placement === "home";
   const note = project.imageSource === "original-artwork" ? project.category : project.imageSource === "temporary-layout"
@@ -138,7 +139,7 @@ export function ShowcaseTile({ project, placement }: {
   return (
     <article id={project.slug} data-showcase-type={project.type} className="group min-w-0 scroll-mt-28">
       {isHome ? media : (
-        <ArtworkLightbox project={project} artwork={originalArtwork[project.image]}>
+        <ArtworkLightbox project={project} artwork={originalArtwork[project.image]} collection={collection}>
           {media}
         </ArtworkLightbox>
       )}
