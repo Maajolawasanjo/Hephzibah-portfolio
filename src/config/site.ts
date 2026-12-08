@@ -23,7 +23,9 @@ export const site = {
     "Photography & Videography Content",
   ],
   colors: {
-    burgundy: "#66001F",
-    cream: "#FEFCEF",
+    background: "#100B18",
+    surface: "#1D142B",
+    accent: "#D0AFEA",
+    foreground: "#F8F2FF",
   },
 } as const;

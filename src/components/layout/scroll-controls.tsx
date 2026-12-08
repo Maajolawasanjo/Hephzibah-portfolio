@@ -44,11 +44,11 @@ export function ScrollControls() {
   return (
     <>
       <div aria-hidden="true" data-scroll-progress className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] overflow-hidden bg-brand-burgundy/10">
-        <div ref={bar} className="h-full w-full origin-left bg-brand-burgundy" style={{ transform: "scaleX(0)" }} />
+        <div ref={bar} className="h-full w-full origin-left bg-brand-lavender" style={{ transform: "scaleX(0)" }} />
       </div>
       {showTop && (
         <button type="button" onClick={backToTop} aria-label="Back to top" title="Back to top"
-          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full border border-brand-cream/60 bg-brand-burgundy text-brand-cream shadow-[0_3px_16px_#66001F25] transition-colors hover:bg-brand-cream hover:text-brand-burgundy hover:border-brand-burgundy focus-visible:outline-brand-burgundy focus-visible:outline-offset-4 sm:bottom-8 sm:right-8 sm:h-14 sm:w-14">
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[60] flex h-12 w-12 items-center justify-center rounded-full border border-brand-lavender/40 bg-[var(--brand-elevated)] text-brand-paper shadow-[0_3px_16px_rgba(0,0,0,.35)] transition-colors hover:bg-brand-lavender hover:text-[var(--brand-night)] hover:border-brand-lavender focus-visible:outline-brand-lavender focus-visible:outline-offset-4 sm:bottom-8 sm:right-8 sm:h-14 sm:w-14">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20V4M5 11l7-7 7 7" /></svg>
         </button>
       )}
