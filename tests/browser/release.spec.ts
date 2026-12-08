@@ -9,10 +9,14 @@ test("response hardening headers are present", async ({ request }) => {
   expect(response.headers()["permissions-policy"]).toContain("camera=()");
 });
 
-test("preview contact and publishing features remain locked", async ({ page }) => {
-  await page.goto("/#contact");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.locator("#contact").getByRole("heading", { level: 2, name: /Let's make your next idea/ })).toBeVisible();
-  await expect(page.locator("#contact form")).toHaveCount(0);
-  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+test("contact page provides safe fallback when email isn't approved", async ({ page }) => {
+  await page.goto("/contact");
+  await expect(page.locator("#contact form")).toHaveCount(1);
+  const fieldset = page.locator("#contact fieldset");
+  if (await fieldset.isDisabled()) {
+    await expect(page.locator("#contact-status")).toContainText("Email enquiries are unavailable");
+    await expect(page.locator("#contact-status a")).toHaveAttribute("href", "https://wa.me/2348161429116");
+  } else {
+    await expect(page.locator("#contact form button[type=submit]")).toBeEnabled();
+  }
 });

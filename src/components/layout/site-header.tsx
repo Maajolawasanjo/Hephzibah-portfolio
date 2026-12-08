@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -15,11 +16,12 @@ import { ScrollControls } from "@/components/layout/scroll-controls";
  */
 export function SiteHeader({ contactReady }: { contactReady: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
   const menuId = useId();
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
-  const contactHref = "/#contact";
+  const contactHref = "/contact";
   const contactLabel = contactReady ? "Start a project" : "Let's talk";
 
   useEffect(() => {
@@ -98,7 +100,8 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className="motion-nav-link inline-flex min-h-11 items-center rounded-[var(--radius-control)] whitespace-nowrap text-sm font-medium opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+                aria-current={pathname === item.href ? "page" : undefined}
+                className={`motion-nav-link inline-flex min-h-11 items-center rounded-[var(--radius-control)] whitespace-nowrap text-sm font-medium transition-opacity hover:opacity-100 focus-visible:opacity-100 ${pathname === item.href ? "opacity-100 font-semibold" : "opacity-75"}`}
               >
                 {item.label}
               </Link>
@@ -144,7 +147,8 @@ export function SiteHeader({ contactReady }: { contactReady: boolean }) {
                 <Link
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="flex min-h-12 items-center justify-between gap-4 rounded-[var(--radius-control)] py-2 text-lg font-medium"
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className={`flex min-h-12 items-center justify-between gap-4 rounded-[var(--radius-control)] py-2 text-lg font-medium ${pathname === item.href ? "opacity-100 font-semibold" : "opacity-75"}`}
                 >
                   <span>{item.label}</span>
                 </Link>
