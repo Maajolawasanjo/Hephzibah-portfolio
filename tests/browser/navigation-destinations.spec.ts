@@ -39,8 +39,8 @@ for (const width of [1440, 390]) {
 test("featured projects lead to the deeper project gallery", async ({ page }) => {
   await page.goto("/");
   for (const project of homepageShowcaseEntries) {
-    await expect(page.locator("#selected-work").getByRole("link", { name: "See " + project.title + " in the project gallery" }))
-      .toHaveAttribute("href", "/projects#" + project.slug);
+    await expect(page.locator("#selected-work").getByRole("link", { name: "View " + project.title + " project" }))
+      .toHaveAttribute("href", "/projects/" + project.slug);
   }
   await page.getByRole("link", { name: "All projects" }).click();
   await expect(page).toHaveURL(/\/projects$/);
