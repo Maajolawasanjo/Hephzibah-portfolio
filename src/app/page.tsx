@@ -22,7 +22,7 @@ export default function HomePage() {
           </div>
           <div className="flex flex-col justify-center gap-8">
             <p className="max-w-[46ch] text-lg leading-relaxed">
-              A little introduction, a selection of work, and a place to begin. Discover the story, experience and ideas behind the designs in their own spaces.
+              There is more behind every visual. Explore the thinking, collaborations and creative journey that shape the work.
             </p>
             <nav aria-label="Explore the portfolio" className="flex flex-col border-t border-brand-burgundy/20">
               {[
