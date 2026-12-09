@@ -1,6 +1,6 @@
 /*
  * Hephie Creatives — V5 editorial design foundations
- * Dark plum canvas, with the original purple, royal purple, lavender and lilac identity.
+ * Final approved identity: dark plum backgrounds, royal purple accents, light lilac copy.
  * This stylesheet is the source of truth for styling variables.
  */
 :root {
@@ -18,13 +18,14 @@
   --brand-royal: #673698;
   --brand-lavender: #aa7ad9;
   --brand-lilac: #efe5fa;
-  --brand-paper: #fcfaff;
-  --brand-plum: #d5c7e2;
+  --brand-ivory: #fcfaff;
+  --brand-paper: var(--brand-lilac);
+  --brand-plum: var(--brand-lilac);
   /* The older utility names remain as semantic dark/light aliases. */
   --brand-burgundy: var(--brand-paper);
   --brand-cream: var(--brand-night);
 
-  /* Dark surfaces and high-contrast ivory text on every route. */
+  /* Dark plum canvas, high-contrast light lilac writing, royal CTA. */
   --color-page: var(--brand-night);
   --color-text: var(--brand-paper);
   --color-text-muted: var(--brand-plum);
