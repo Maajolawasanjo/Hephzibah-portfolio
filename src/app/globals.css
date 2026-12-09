@@ -582,13 +582,13 @@ header.bg-brand-cream { background-color: var(--brand-cream); background-image: 
 
 /* ========================================================================
    Hephie Creatives · brand-consistent dark theme
-   The background is near-black purple, NOT a replacement for the brand.
-   All five original purple/lavender/lilac/ivory tones remain visible.
+   Final palette: dark plum #100B18 background, royal purple #673698
+   interaction/brand surfaces, light lilac #EFE5FA for all writeups.
    ======================================================================== */
 html { background-color: var(--brand-night); color-scheme: dark; }
 body {
   background-color: var(--brand-night);
-  color: var(--brand-paper);
+  color: var(--brand-lilac);
   background-image:
     radial-gradient(ellipse 65% 45% at 50% 0%, rgba(103, 54, 152, .16), transparent 75%),
     linear-gradient(rgba(170, 122, 217, .018) 1px, transparent 1px),
@@ -619,7 +619,7 @@ header a.bg-cta:visited {
   border-radius: 999px;
 }
 footer.bg-brand-purple {
-  background: var(--brand-purple);
+  background: var(--brand-royal);
   border-top: 1px solid rgba(170, 122, 217, .25);
 }
 footer a:hover { color: var(--brand-lilac); }
@@ -676,7 +676,7 @@ main span.bg-brand-paper\/95 { background-color: var(--brand-lilac); color: var(
   background-color: var(--brand-night);
   color: var(--brand-paper);
 }
-#home .hero-headline em { color: var(--brand-lavender); }
+#home .hero-headline em { color: var(--brand-lilac); }
 #home span[aria-hidden="true"] { color: var(--brand-lavender); }
 #home a[href="/#selected-work"] {
   background-color: var(--brand-royal);
@@ -684,7 +684,7 @@ main span.bg-brand-paper\/95 { background-color: var(--brand-lilac); color: var(
   border: 1px solid rgba(170, 122, 217, .45);
 }
 #selected-work {
-  background-color: var(--brand-purple);
+  background-color: var(--brand-royal);
   color: var(--brand-paper);
   padding-bottom: clamp(2rem, 5vw, 5rem);
 }
@@ -697,7 +697,7 @@ main span.bg-brand-paper\/95 { background-color: var(--brand-lilac); color: var(
 
 /* About page: the biography has its own unmistakably brand-purple panel. */
 #about [data-about-biography] {
-  background-color: var(--brand-purple);
+  background-color: var(--brand-royal);
   color: var(--brand-paper);
 }
 #about [data-about-manifesto] > div > span,
@@ -705,7 +705,7 @@ main span.bg-brand-paper\/95 { background-color: var(--brand-lilac); color: var(
 
 /* Expertise tab highlight and tools use the actual brand instead of grey. */
 #expertise-disciplines button[aria-pressed="true"] {
-  background-color: var(--brand-purple);
+  background-color: var(--brand-royal);
   border-left: 3px solid var(--brand-lavender);
   padding-left: calc(1rem - 3px);
   color: var(--brand-paper);
@@ -730,7 +730,7 @@ main span.bg-brand-paper\/95 { background-color: var(--brand-lilac); color: var(
 #toolkit h2 em,
 #expertise-disciplines h2 em,
 #experience h2 em { color: var(--brand-lavender); }
-#experience { background-color: var(--brand-purple); color: var(--brand-paper); }
+#experience { background-color: var(--brand-royal); color: var(--brand-paper); }
 #experience [data-experience-timeline]::after { background: var(--brand-lavender); }
 #experience [data-experience-timeline] > li > span[data-motion-reached="true"] { background: var(--brand-lavender); }
 #toolkit { background-color: var(--brand-surface); }
@@ -748,7 +748,7 @@ main article[data-portfolio-project]:hover {
   box-shadow: 0 18px 45px -22px rgba(50, 16, 79, .75);
 }
 main article[data-portfolio-project] > a:first-child {
-  background-color: var(--brand-purple);
+  background-color: var(--brand-royal);
 }
 main article[data-portfolio-project] span[class*="bg-brand-paper"] {
   background-color: var(--brand-lilac);
@@ -785,7 +785,7 @@ main a[class*="bg-brand-paper"] { border-color: rgba(170, 122, 217, .3); }
 
 /* Contact is another royal/plum-branded chapter; readable form controls. */
 #contact {
-  background-color: var(--brand-purple);
+  background-color: var(--brand-royal);
   color: var(--brand-paper);
   background-image: none;
 }
@@ -835,3 +835,34 @@ main section.theme-inverse {
   main [class*="border-brand-purple"],
   main [class*="border-brand-cream"] { border-color: CanvasText; }
 }
+
+/* Final site-wide rule: dark plum backgrounds and lilac typography.
+   Rich royal purple is reserved for meaningful brand surfaces and actions. */
+main,
+main .bg-brand-cream,
+main section.bg-brand-cream { background-color: var(--brand-night); }
+main section.bg-brand-purple { background-color: var(--brand-royal); }
+main :is(h1, h2, h3, h4, h5, h6, p, li, label),
+header,
+footer,
+#contact input,
+#contact textarea { color: var(--brand-lilac); }
+
+/* Writing inside pale lilac badges and buttons intentionally uses dark
+   brand purple instead, so those controls remain readable. */
+main :is(a, button).bg-brand-paper,
+main :is(a, button).bg-brand-lilac,
+main span.bg-brand-paper\/95 { color: var(--brand-purple); }
+main article[data-portfolio-project] :is(a, button).bg-brand-lilac,
+main article[data-portfolio-project] :is(a, button).bg-brand-purple,
+main :is(a, button).bg-brand-purple,
+main button[aria-pressed="true"].bg-brand-purple { color: var(--brand-lilac); }
+
+/* All prominent accents stay within the selected official palette. */
+#selected-work, #experience, #contact, #about [data-about-biography] {
+  color: var(--brand-lilac);
+}
+#home .hero-headline,
+#projects-gallery-heading,
+#selected-work h2 { color: var(--brand-lilac); }
+header a.bg-cta, #home a[href="/#selected-work"] { color: var(--brand-lilac); }

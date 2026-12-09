@@ -30,6 +30,6 @@ export const site = {
     lavender: "#AA7AD9",
     lilac: "#EFE5FA",
     accent: "#673698",
-    foreground: "#FCFAFF",
+    foreground: "#EFE5FA",
   },
 } as const;
