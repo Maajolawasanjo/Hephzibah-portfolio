@@ -31,7 +31,7 @@ test("dark page keeps every original Hephie brand colour token", async ({ page }
   expect(tokens).toMatchObject({ ...original, scheme: "dark" });
 });
 
-test("homepage uses near-black canvas but actual brand purple panels and royal buttons", async ({ page }) => {
+test("homepage keeps understated plum chapters with royal purple calls to action", async ({ page }) => {
   await page.goto("/");
   const colors = await page.evaluate(() => {
     const style = (selector: string) => {
@@ -49,8 +49,8 @@ test("homepage uses near-black canvas but actual brand purple panels and royal b
     };
   });
   expect(colors.hero).toBe(rgb(original.night));
-  expect(colors.selectedWork).toBe(rgb(original.royal));
-  expect(colors.footer).toBe(rgb(original.royal));
+  expect(colors.selectedWork).toBe(rgb("#181020"));
+  expect(colors.footer).toBe(rgb("#130d1b"));
   expect(colors.ctaBackground).toBe(rgb(original.royal));
   expect(colors.ctaText).toBe(rgb(original.paper));
   expect(colors.headerCta).toBe(rgb(original.royal));
@@ -59,7 +59,7 @@ test("homepage uses near-black canvas but actual brand purple panels and royal b
 test("About, Projects, Expertise and Contact visibly carry original brand tones", async ({ page }) => {
   await page.goto("/about");
   const about = await page.locator("#about [data-about-biography]").evaluate(el => getComputedStyle(el).backgroundColor);
-  expect(about).toBe(rgb(original.royal));
+  expect(about).toBe(rgb("#21162e"));
 
   await page.goto("/projects");
   const card = page.locator("[data-portfolio-project]").first();
@@ -69,7 +69,7 @@ test("About, Projects, Expertise and Contact visibly carry original brand tones"
     background: getComputedStyle(el).backgroundColor,
     text: getComputedStyle(el).color,
   }));
-  expect(cover).toBe(rgb(original.royal));
+  expect(cover).toBe(rgb("#21162e"));
   expect(cardCTA.background).toBe(rgb(original.royal));
   expect(cardCTA.text).toBe(rgb(original.paper));
 
@@ -79,7 +79,7 @@ test("About, Projects, Expertise and Contact visibly carry original brand tones"
   expect(await active.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(rgb(original.royal));
 
   await page.goto("/contact");
-  expect(await page.locator("#contact").evaluate(el => getComputedStyle(el).backgroundColor)).toBe(rgb(original.royal));
+  expect(await page.locator("#contact").evaluate(el => getComputedStyle(el).backgroundColor)).toBe(rgb("#181020"));
 });
 
 test("light lilac is the computed writing colour on every primary route", async ({ page }) => {
@@ -94,4 +94,12 @@ test("light lilac is the computed writing colour on every primary route", async 
     expect(styles.heading, route).toBe(rgb(original.lilac));
     expect(styles.background, route).toBe(rgb(original.night));
   }
+});
+
+test("body copy uses a quieter lavender while headings retain clear lilac", async ({ page }) => {
+  await page.goto("/projects");
+  const heading = page.locator("#projects-gallery-heading");
+  const paragraph = page.locator("header p").filter({hasText:"Explore brand identities"}).first();
+  expect(await heading.evaluate(el => getComputedStyle(el).color)).toBe(rgb(original.lilac));
+  expect(await paragraph.evaluate(el => getComputedStyle(el).color)).toBe(rgb("#cbbdd9"));
 });

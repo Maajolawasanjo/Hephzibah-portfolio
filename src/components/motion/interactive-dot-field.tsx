@@ -96,8 +96,8 @@ export function InteractiveDotField() {
       }
 
       fill = ctx.createLinearGradient(0, 0, width, height);
-      fill.addColorStop(0, "rgba(170, 122, 217, 0.68)");
-      fill.addColorStop(1, "rgba(170, 122, 217, 0.80)");
+      fill.addColorStop(0, "rgba(170, 122, 217, 0.42)");
+      fill.addColorStop(1, "rgba(170, 122, 217, 0.55)");
       draw();
     }
 

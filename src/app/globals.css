@@ -866,3 +866,128 @@ main button[aria-pressed="true"].bg-brand-purple { color: var(--brand-lilac); }
 #projects-gallery-heading,
 #selected-work h2 { color: var(--brand-lilac); }
 header a.bg-cta, #home a[href="/#selected-work"] { color: var(--brand-lilac); }
+
+
+/* ==========================================================================
+   HE PHIE / EDITORIAL PLUM PREVIEW
+   Dark atmospheres and negative space lead; royal purple is an ACCENT.
+   No saturated full-bleed royal purple chapters. Preserves all existing grids,
+   artwork and typography. This visual direction is preview-only until approved.
+   ========================================================================== */
+:root {
+  --editorial-night: #100b18;
+  --editorial-soft: #181020;
+  --editorial-panel: #21162e;
+  --editorial-ink: #efe5fa;
+  --editorial-muted: #cbbdd9;
+  --editorial-royal: #673698;
+  --editorial-lilac: #aa7ad9;
+}
+body { background-color: var(--editorial-night); color: var(--editorial-ink); }
+main, main .bg-brand-cream, main section.bg-brand-cream { background-color: var(--editorial-night); }
+main :is(h1,h2,h3,h4,h5,h6) { color: var(--editorial-ink); }
+main :is(p,li) { color: var(--editorial-muted); }
+main :is(label) { color: var(--editorial-ink); }
+main :is(span.font-semibold, strong) { color: var(--editorial-ink); }
+
+/* The editorial body and visual work are primarily dark plum. */
+#home.hero-paper { background-color: var(--editorial-night); }
+#selected-work {
+  background-color: var(--editorial-soft);
+  color: var(--editorial-ink);
+}
+#selected-work h2,
+#selected-work h2 + p,
+#selected-work > div span { color: var(--editorial-ink); }
+#selected-work a[href="/projects"] {
+  background-color: var(--editorial-royal);
+  color: var(--editorial-ink);
+}
+#selected-work a[href="/projects"]:hover { background-color: #7748a4; }
+#selected-work [data-project-overlay] { color: var(--editorial-ink); }
+
+/* Use a gentle lilac inflection in the hero; the text is not all accent purple. */
+#home .hero-headline em { color: #d6b8eb; }
+#home span[aria-hidden="true"] { color: var(--editorial-lilac); }
+#home a[href="/#selected-work"] {
+  background-color: var(--editorial-royal);
+  color: var(--editorial-ink);
+}
+
+/* Neutral plum layers, rather than bright-purple slabs, on internal pages. */
+#about [data-about-biography] {
+  background-color: var(--editorial-panel);
+  color: var(--editorial-ink);
+}
+#about [data-about-biography] p { color: var(--editorial-muted); }
+#experience,
+main section#experience.theme-inverse {
+  background-color: var(--editorial-soft);
+  color: var(--editorial-ink);
+  background-image: none;
+}
+#services, #toolkit { background-color: var(--editorial-panel); }
+#contact, main section#contact.bg-brand-purple {
+  background-color: var(--editorial-soft);
+  color: var(--editorial-ink);
+  background-image: none;
+}
+#contact h1 span:last-child { color: var(--editorial-ink); }
+#contact > div[aria-hidden="true"] {
+  background: radial-gradient(ellipse 42% 90% at 50% 110%, rgba(103,54,152,.34), rgba(103,54,152,.11) 40%, transparent 80%) !important;
+}
+#contact input, #contact textarea { color: var(--editorial-ink); }
+#contact input::placeholder, #contact textarea::placeholder { color: var(--editorial-muted); }
+
+/* Keep the projects themselves the focus, rather than purple card backdrops. */
+main article[data-portfolio-project] {
+  background-color: var(--editorial-panel);
+  border-color: rgba(170,122,217,.22);
+}
+main article[data-portfolio-project] > a:first-child {
+  background-color: var(--editorial-panel);
+}
+main article[data-portfolio-project]:hover { border-color: rgba(170,122,217,.58); }
+main article[data-portfolio-project] h3 { color: var(--editorial-ink); }
+main article[data-portfolio-project] p,
+main article[data-portfolio-project] .text-xs { color: var(--editorial-muted); }
+main article[data-portfolio-project] a[href^="/projects/"].bg-brand-lilac {
+  background-color: var(--editorial-royal);
+  color: var(--editorial-ink);
+}
+main article[data-portfolio-project] a[href^="/projects/"].bg-brand-lilac:hover {
+  background-color: #7748a4;
+  color: var(--editorial-ink);
+}
+main article[data-portfolio-project] span[class*="bg-brand-paper"] {
+  background-color: var(--brand-lilac);
+  color: var(--brand-purple);
+}
+
+/* Active elements should be unmistakably branded without repainting pages. */
+#expertise-disciplines button[aria-pressed="true"] {
+  background-color: var(--editorial-royal);
+  color: var(--editorial-ink);
+}
+#expertise-disciplines button[aria-pressed="true"] > span:last-child { color: var(--editorial-ink); }
+main button[aria-pressed="true"].bg-brand-purple { background-color: var(--editorial-royal); }
+header nav a[aria-current="page"] { color: #d6b8eb; }
+header a.bg-cta { background: var(--editorial-royal); color: var(--editorial-ink); }
+footer.bg-brand-purple {
+  background: #130d1b;
+  color: var(--editorial-ink);
+  border-top: 1px solid rgba(170,122,217,.22);
+}
+footer p, footer a { color: var(--editorial-ink); }
+@media (max-width:1279px) {
+  header nav[aria-label="Mobile navigation"]:not([hidden]) {
+    background: var(--editorial-panel);
+    color: var(--editorial-ink);
+  }
+}
+
+/* Restore lilac typography on saturated controls, dark ink on pale ones. */
+main :is(a,button).bg-brand-paper,
+main :is(a,button).bg-brand-lilac { color: var(--brand-purple); }
+main :is(a,button).bg-brand-purple { color: var(--editorial-ink); }
+main button[aria-pressed="true"].bg-brand-purple { color: var(--editorial-ink); }
