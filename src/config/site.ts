@@ -24,8 +24,12 @@ export const site = {
   ],
   colors: {
     background: "#100B18",
-    surface: "#1D142B",
-    accent: "#D0AFEA",
-    foreground: "#F8F2FF",
+    surface: "#21162E",
+    purple: "#32104F",
+    royal: "#673698",
+    lavender: "#AA7AD9",
+    lilac: "#EFE5FA",
+    accent: "#673698",
+    foreground: "#FCFAFF",
   },
 } as const;

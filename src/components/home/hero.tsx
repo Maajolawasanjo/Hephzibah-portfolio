@@ -8,7 +8,7 @@ export function Hero() {
       className="hero-paper relative isolate flex min-h-[calc(100svh-5.5rem)] items-center justify-center overflow-hidden bg-brand-cream px-5 pb-24 pt-16 text-brand-burgundy sm:min-h-[calc(100svh-6rem)] sm:px-12">
       <div aria-hidden="true" data-hero-glow
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[55%]"
-        style={{ background: "radial-gradient(ellipse 48% 100% at 50% 108%, rgba(104,65,144,.55) 0%, rgba(92,53,131,.24) 36%, rgba(83,49,117,.10) 63%, transparent 100%)" }} />
+        style={{ background: "radial-gradient(ellipse 48% 100% at 50% 108%, rgba(103,54,152,.70) 0%, rgba(103,54,152,.31) 36%, rgba(170,122,217,.12) 63%, transparent 100%)" }} />
       <InteractiveDotField />
       <div className="relative z-10 w-full max-w-[62rem] px-3 py-10 text-center sm:px-12 sm:py-16">
         <span aria-hidden="true" className="absolute left-0 top-0 text-xl sm:text-2xl">✦</span>

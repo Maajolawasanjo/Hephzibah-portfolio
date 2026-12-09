@@ -1,6 +1,6 @@
 /*
  * Hephie Creatives — V5 editorial design foundations
- * Charcoal-purple night identity — plum-black canvas, lavender accents and ivory type.
+ * Dark plum canvas, with the original purple, royal purple, lavender and lilac identity.
  * This stylesheet is the source of truth for styling variables.
  */
 :root {
@@ -8,15 +8,18 @@
   color-scheme: dark;
 
   /* Brand */
+  /* Dark foundations are separate from the actual Hephie Creatives brand. */
   --brand-night: #100b18;
-  --brand-purple: #140e20;
-  --brand-surface: #1d142b;
-  --brand-elevated: #281b39;
-  --brand-royal: #bb8edb;
-  --brand-lavender: #d0afea;
-  --brand-lilac: #21172f;
-  --brand-paper: #f8f2ff;
-  --brand-plum: #d3c3e1;
+  --brand-surface: #21162e;
+  --brand-elevated: #32104f;
+
+  /* Original palette shared with Hephie's flyers, branding and print work. */
+  --brand-purple: #32104f;
+  --brand-royal: #673698;
+  --brand-lavender: #aa7ad9;
+  --brand-lilac: #efe5fa;
+  --brand-paper: #fcfaff;
+  --brand-plum: #d5c7e2;
   /* The older utility names remain as semantic dark/light aliases. */
   --brand-burgundy: var(--brand-paper);
   --brand-cream: var(--brand-night);
@@ -27,8 +30,8 @@
   --color-text-muted: var(--brand-plum);
   --color-surface-soft: var(--brand-surface);
   --color-line: color-mix(in srgb, var(--brand-lavender) 23%, var(--brand-night));
-  --color-action: var(--brand-lavender);
-  --color-action-text: var(--brand-night);
+  --color-action: var(--brand-royal);
+  --color-action-text: var(--brand-paper);
 
   /* V5 typography: Nova Grove's scale and rhythm, Hephie's own identity. */
   /* Avenir for functional text; Bodoni Moda for editorial headings. */
@@ -90,8 +93,8 @@
   --color-text-muted: var(--brand-plum);
   --color-surface-soft: var(--brand-elevated);
   --color-line: color-mix(in srgb, var(--brand-lavender) 25%, var(--brand-surface));
-  --color-action: var(--brand-lavender);
-  --color-action-text: var(--brand-night);
+  --color-action: var(--brand-royal);
+  --color-action-text: var(--brand-paper);
   background: var(--color-page);
   color: var(--color-text);
 }
