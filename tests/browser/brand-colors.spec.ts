@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const original = {
-  night: "#100b18",
+  night: "#32104f",
   purple: "#32104f",
   royal: "#673698",
   lavender: "#aa7ad9",
@@ -49,8 +49,8 @@ test("homepage uses near-black canvas but actual brand purple panels and royal b
     };
   });
   expect(colors.hero).toBe(rgb(original.night));
-  expect(colors.selectedWork).toBe(rgb(original.royal));
-  expect(colors.footer).toBe(rgb(original.royal));
+  expect(colors.selectedWork).toBe(rgb(original.purple));
+  expect(colors.footer).toBe(rgb(original.purple));
   expect(colors.ctaBackground).toBe(rgb(original.royal));
   expect(colors.ctaText).toBe(rgb(original.paper));
   expect(colors.headerCta).toBe(rgb(original.royal));
@@ -59,7 +59,7 @@ test("homepage uses near-black canvas but actual brand purple panels and royal b
 test("About, Projects, Expertise and Contact visibly carry original brand tones", async ({ page }) => {
   await page.goto("/about");
   const about = await page.locator("#about [data-about-biography]").evaluate(el => getComputedStyle(el).backgroundColor);
-  expect(about).toBe(rgb(original.royal));
+  expect(about).toBe("rgba(0, 0, 0, 0)");
 
   await page.goto("/projects");
   const card = page.locator("[data-portfolio-project]").first();
@@ -69,7 +69,7 @@ test("About, Projects, Expertise and Contact visibly carry original brand tones"
     background: getComputedStyle(el).backgroundColor,
     text: getComputedStyle(el).color,
   }));
-  expect(cover).toBe(rgb(original.royal));
+  expect(cover).toBe(rgb("#3a2055"));
   expect(cardCTA.background).toBe(rgb(original.royal));
   expect(cardCTA.text).toBe(rgb(original.paper));
 
@@ -79,7 +79,7 @@ test("About, Projects, Expertise and Contact visibly carry original brand tones"
   expect(await active.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(rgb(original.royal));
 
   await page.goto("/contact");
-  expect(await page.locator("#contact").evaluate(el => getComputedStyle(el).backgroundColor)).toBe(rgb(original.royal));
+  expect(await page.locator("#contact").evaluate(el => getComputedStyle(el).backgroundColor)).toBe(rgb(original.purple));
 });
 
 test("light lilac is the computed writing colour on every primary route", async ({ page }) => {
@@ -93,5 +93,25 @@ test("light lilac is the computed writing colour on every primary route", async 
     expect(styles.text, route).toBe(rgb(original.lilac));
     expect(styles.heading, route).toBe(rgb(original.lilac));
     expect(styles.background, route).toBe(rgb(original.night));
+  }
+});
+
+test("every major page section has the same deep-purple canvas", async ({ page }) => {
+  for (const route of ["/", "/about", "/projects", "/expertise", "/experience", "/education", "/services", "/contact"]) {
+    await page.goto(route);
+    const colors = await page.evaluate(() => {
+      const main = document.querySelector("main");
+      if (!main) throw new Error("Missing main");
+      return [document.body, main, ...main.querySelectorAll("section")].map(element => ({
+        tag: element.tagName.toLowerCase(),
+        id: element.id,
+        background: getComputedStyle(element).backgroundColor,
+      }));
+    });
+    for (const item of colors) {
+      // Some sections have transparent backgrounds, revealing the same
+      // deep purple canvas. No full-bleed alternate colours are allowed.
+      expect([rgb(original.purple), "rgba(0, 0, 0, 0)"], route + ": " + item.tag + "#" + item.id).toContain(item.background);
+    }
   }
 });

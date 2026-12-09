@@ -1,6 +1,6 @@
 /*
  * Hephie Creatives — V5 editorial design foundations
- * Final approved identity: dark plum backgrounds, royal purple accents, light lilac copy.
+ * Original purple identity: unified deep-purple canvas and royal-purple accents.
  * This stylesheet is the source of truth for styling variables.
  */
 :root {
@@ -9,9 +9,9 @@
 
   /* Brand */
   /* Dark foundations are separate from the actual Hephie Creatives brand. */
-  --brand-night: #100b18;
-  --brand-surface: #21162e;
-  --brand-elevated: #32104f;
+  --brand-night: #32104f;
+  --brand-surface: #3a2055;
+  --brand-elevated: #43265e;
 
   /* Original palette shared with Hephie's flyers, branding and print work. */
   --brand-purple: #32104f;
@@ -25,7 +25,7 @@
   --brand-burgundy: var(--brand-paper);
   --brand-cream: var(--brand-night);
 
-  /* Dark plum canvas, high-contrast light lilac writing, royal CTA. */
+  /* Original deep-purple background, light lilac typography, royal CTA. */
   --color-page: var(--brand-night);
   --color-text: var(--brand-paper);
   --color-text-muted: var(--brand-plum);

@@ -23,8 +23,8 @@ export const site = {
     "Photography & Videography Content",
   ],
   colors: {
-    background: "#100B18",
-    surface: "#21162E",
+    background: "#32104F",
+    surface: "#3A2055",
     purple: "#32104F",
     royal: "#673698",
     lavender: "#AA7AD9",
