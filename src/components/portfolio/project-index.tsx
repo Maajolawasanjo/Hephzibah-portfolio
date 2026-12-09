@@ -19,7 +19,7 @@ function ProjectCard({ project }: { project: PortfolioProject }) {
       id={project.slug}
       data-portfolio-project
       data-category={project.category}
-      className="group min-w-0 scroll-mt-28 overflow-hidden rounded-[22px] border border-brand-purple/15 bg-[var(--brand-surface)] transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand-royal/55 hover:shadow-[0_18px_45px_-22px_rgba(0,0,0,.55)] motion-reduce:transform-none motion-reduce:transition-none"
+      className="group min-w-0 scroll-mt-28 overflow-hidden rounded-[22px] border border-brand-purple/15 bg-white/80 transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-brand-royal/55 hover:shadow-[0_18px_40px_-20px_rgba(50,16,79,.35)] motion-reduce:transform-none motion-reduce:transition-none"
     >
       <Link href={`/projects/${project.slug}`} aria-label={`Explore ${project.title}`} className="relative block aspect-[16/10] w-full overflow-hidden bg-brand-lilac focus-visible:outline-offset-[-4px]">
         <Image
@@ -147,7 +147,7 @@ export function ProjectIndex() {
             value={search}
             onChange={(event) => { setSearch(event.target.value); setVisibleCount(INITIAL_COUNT); }}
             placeholder="Find a project..."
-            className="block min-h-12 w-full rounded-lg border border-brand-purple/30 bg-[var(--brand-surface)] px-4 py-3 text-brand-purple outline-none placeholder:text-brand-purple/50 focus-visible:border-brand-purple focus-visible:ring-2 focus-visible:ring-brand-purple/25"
+            className="block min-h-12 w-full rounded-lg border border-brand-purple/30 bg-white px-4 py-3 text-brand-purple outline-none placeholder:text-brand-purple/50 focus-visible:border-brand-purple focus-visible:ring-2 focus-visible:ring-brand-purple/25"
           />
         </div>
         <p role="status" aria-live="polite" className="mt-5 text-sm text-brand-purple/70">{filtered.length} {filtered.length === 1 ? "project" : "projects"} found</p>

@@ -45,8 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" content="#100b18" />
+        <meta name="color-scheme" content="only light" />
         <meta name="darkreader-lock" content="" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

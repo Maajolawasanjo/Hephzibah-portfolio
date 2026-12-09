@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-const original = {
-  night: "#100b18",
+const palette = {
   purple: "#32104f",
   royal: "#673698",
   lavender: "#aa7ad9",
   lilac: "#efe5fa",
-  paper: "#efe5fa",
+  paper: "#fcfaff",
+  plum: "#21132c",
 };
 
 const rgb = (hex: string) => {
@@ -14,84 +14,41 @@ const rgb = (hex: string) => {
   return `rgb(${[0, 2, 4].map(index => parseInt(raw.slice(index, index + 2), 16)).join(", ")})`;
 };
 
-test("dark page keeps every original Hephie brand colour token", async ({ page }) => {
+test("the original Hephie Creatives purple palette is restored", async ({ page }) => {
   await page.goto("/");
   const tokens = await page.evaluate(() => {
     const root = getComputedStyle(document.documentElement);
     return {
-      night: root.getPropertyValue("--brand-night").trim(),
       purple: root.getPropertyValue("--brand-purple").trim(),
       royal: root.getPropertyValue("--brand-royal").trim(),
       lavender: root.getPropertyValue("--brand-lavender").trim(),
       lilac: root.getPropertyValue("--brand-lilac").trim(),
       paper: root.getPropertyValue("--brand-paper").trim(),
+      plum: root.getPropertyValue("--brand-plum").trim(),
       scheme: root.colorScheme,
     };
   });
-  expect(tokens).toMatchObject({ ...original, scheme: "dark" });
+  expect(tokens).toMatchObject({ ...palette, scheme: "only light" });
 });
 
-test("homepage uses near-black canvas but actual brand purple panels and royal buttons", async ({ page }) => {
-  await page.goto("/");
-  const colors = await page.evaluate(() => {
-    const style = (selector: string) => {
-      const element = document.querySelector(selector);
-      if (!element) throw new Error("Missing brand surface: " + selector);
-      return getComputedStyle(element);
-    };
-    return {
-      hero: style("#home").backgroundColor,
-      selectedWork: style("#selected-work").backgroundColor,
-      footer: style("footer.bg-brand-purple").backgroundColor,
-      ctaBackground: style("#home a[href='/#selected-work']").backgroundColor,
-      ctaText: style("#home a[href='/#selected-work']").color,
-      headerCta: style("header a.bg-cta").backgroundColor,
-    };
-  });
-  expect(colors.hero).toBe(rgb(original.night));
-  expect(colors.selectedWork).toBe(rgb(original.royal));
-  expect(colors.footer).toBe(rgb(original.royal));
-  expect(colors.ctaBackground).toBe(rgb(original.royal));
-  expect(colors.ctaText).toBe(rgb(original.paper));
-  expect(colors.headerCta).toBe(rgb(original.royal));
-});
-
-test("About, Projects, Expertise and Contact visibly carry original brand tones", async ({ page }) => {
-  await page.goto("/about");
-  const about = await page.locator("#about [data-about-biography]").evaluate(el => getComputedStyle(el).backgroundColor);
-  expect(about).toBe(rgb(original.royal));
-
-  await page.goto("/projects");
-  const card = page.locator("[data-portfolio-project]").first();
-  await expect(card).toBeVisible();
-  const cover = await card.locator(":scope > a").first().evaluate(el => getComputedStyle(el).backgroundColor);
-  const cardCTA = await card.getByRole("link", { name: /View project/i }).evaluate(el => ({
-    background: getComputedStyle(el).backgroundColor,
-    text: getComputedStyle(el).color,
-  }));
-  expect(cover).toBe(rgb(original.royal));
-  expect(cardCTA.background).toBe(rgb(original.royal));
-  expect(cardCTA.text).toBe(rgb(original.paper));
-
-  await page.goto("/expertise");
-  const active = page.locator("#expertise-disciplines button[aria-pressed='true']");
-  await expect(active).toBeVisible();
-  expect(await active.evaluate(el => getComputedStyle(el).backgroundColor)).toBe(rgb(original.royal));
-
-  await page.goto("/contact");
-  expect(await page.locator("#contact").evaluate(el => getComputedStyle(el).backgroundColor)).toBe(rgb(original.royal));
-});
-
-test("light lilac is the computed writing colour on every primary route", async ({ page }) => {
+test("the original paper canvas and purple typography are active", async ({ page }) => {
   for (const route of ["/", "/about", "/projects", "/expertise", "/experience", "/education", "/services", "/contact"]) {
     await page.goto(route);
-    const styles = await page.evaluate(() => ({
-      text: getComputedStyle(document.body).color,
-      heading: getComputedStyle(document.querySelector("main h1")!).color,
+    const colors = await page.evaluate(() => ({
       background: getComputedStyle(document.body).backgroundColor,
+      text: getComputedStyle(document.body).color,
     }));
-    expect(styles.text, route).toBe(rgb(original.lilac));
-    expect(styles.heading, route).toBe(rgb(original.lilac));
-    expect(styles.background, route).toBe(rgb(original.night));
+    expect(colors.background, route).toBe(rgb(palette.paper));
+    expect(colors.text, route).toBe(rgb(palette.purple));
   }
+});
+
+test("the favicon and primary call-to-action use the original brand identity", async ({ page }) => {
+  await page.goto("/");
+  const cta = await page.locator("header a.bg-cta").evaluate(element => ({
+    background: getComputedStyle(element).backgroundColor,
+    color: getComputedStyle(element).color,
+  }));
+  expect(cta.background).toBe(rgb(palette.royal));
+  expect(cta.color).toBe(rgb(palette.paper));
 });

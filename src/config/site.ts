@@ -23,13 +23,11 @@ export const site = {
     "Photography & Videography Content",
   ],
   colors: {
-    background: "#100B18",
-    surface: "#21162E",
     purple: "#32104F",
     royal: "#673698",
     lavender: "#AA7AD9",
     lilac: "#EFE5FA",
-    accent: "#673698",
-    foreground: "#EFE5FA",
+    paper: "#FCFAFF",
+    plum: "#21132C",
   },
 } as const;
