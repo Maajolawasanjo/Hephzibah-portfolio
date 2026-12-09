@@ -581,145 +581,257 @@ header.bg-brand-cream { background-color: var(--brand-cream); background-image: 
 
 
 /* ========================================================================
-   Hephie Creatives — charcoal-purple site-wide theme
-   Inspired by the reference's charcoal depth, with a distinct purple hue.
-   Every page uses ink-dark layers, light typography and lavender accents.
+   Hephie Creatives · brand-consistent dark theme
+   The background is near-black purple, NOT a replacement for the brand.
+   All five original purple/lavender/lilac/ivory tones remain visible.
    ======================================================================== */
 html { background-color: var(--brand-night); color-scheme: dark; }
 body {
-  background: var(--brand-night);
+  background-color: var(--brand-night);
   color: var(--brand-paper);
   background-image:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(78, 48, 106, .14), transparent 75%),
-    linear-gradient(rgba(220, 194, 244, .015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(220, 194, 244, .015) 1px, transparent 1px);
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(103, 54, 152, .16), transparent 75%),
+    linear-gradient(rgba(170, 122, 217, .018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(170, 122, 217, .018) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
   background-attachment: fixed;
 }
 
-/* Unified background hierarchy (page / sections / elevated sections). */
-main .bg-brand-cream,
-header.bg-brand-cream { background-color: var(--brand-night); }
+/* A consistent surface hierarchy: midnight canvas, real brand-purple
+   featured chapters, and elevated purple panels (not endless black blocks). */
+main .bg-brand-cream { background-color: var(--brand-night); }
 main section.bg-brand-lilac { background-color: var(--brand-surface); }
 main section.bg-brand-burgundy,
 main section.theme-inverse,
 main .theme-inverse { background-color: var(--brand-surface); color: var(--brand-paper); }
 main section.bg-brand-purple { background-color: var(--brand-purple); }
 header.bg-brand-cream {
-  background-color: rgba(16,11,24,.97);
-  border-bottom: 1px solid rgba(208,175,234,.15);
+  background-color: rgba(16, 11, 24, .97);
+  border-bottom: 1px solid rgba(170, 122, 217, .26);
+  background-image: none;
   color: var(--brand-paper);
 }
-footer.bg-brand-purple { background-color: #0d0814; }
+header nav a[aria-current="page"] { color: var(--brand-lavender); }
+header a.bg-cta,
+header a.bg-cta:visited {
+  background-color: var(--brand-royal);
+  color: var(--brand-paper);
+  border-radius: 999px;
+}
+footer.bg-brand-purple {
+  background: var(--brand-purple);
+  border-top: 1px solid rgba(170, 122, 217, .25);
+}
+footer a:hover { color: var(--brand-lilac); }
+
+/* Old light-mode utility names now express light text on dark panels.
+   Bright, branded buttons and badges explicitly reset their own ink. */
+main .text-brand-purple,
+main .text-brand-burgundy,
+main .text-brand-cream,
+main .text-brand-paper { color: var(--brand-paper); }
+main .text-brand-plum,
+main [class*="text-brand-purple/"],
+main [class*="text-brand-cream/"] { color: var(--brand-plum); }
+main .text-brand-royal { color: var(--brand-lavender); }
+main [class*="border-brand-purple"],
+main [class*="border-brand-cream"],
+main [class*="border-brand-burgundy"] { border-color: rgba(170, 122, 217, .27); }
+main [class*="hover:border-brand-purple"]:hover,
+main [class*="hover:border-brand-royal"]:hover { border-color: var(--brand-lavender); }
+main [class*="focus-visible:ring-brand-purple"]:focus-visible {
+  --tw-ring-color: rgba(170, 122, 217, .4);
+}
+
+/* Buttons use the exact original royal-purple #673698, with light text.
+   Lilac controls create meaningful contrast rather than more dark panels. */
+main :is(a, button).bg-brand-purple {
+  background-color: var(--brand-royal);
+  color: var(--brand-paper);
+}
+main :is(a, button).bg-brand-purple:hover {
+  background-color: #7545a6;
+  color: var(--brand-paper);
+}
+main :is(a, button).bg-brand-lilac,
+main :is(a, button).bg-brand-paper {
+  background-color: var(--brand-lilac);
+  color: var(--brand-purple);
+}
+main :is(a, button).bg-brand-lilac:hover,
+main :is(a, button).bg-brand-paper:hover {
+  background-color: var(--brand-paper);
+  color: var(--brand-purple);
+}
+main :is(a, button).bg-brand-lilac.text-brand-purple,
+main :is(a, button).bg-brand-paper.text-brand-purple,
+main :is(a, button).bg-brand-paper.text-brand-paper {
+  color: var(--brand-purple);
+}
+main a.bg-brand-paper\/95,
+main span.bg-brand-paper\/95 { background-color: var(--brand-lilac); color: var(--brand-purple); }
+
+/* Brand purple is prominent in actual page chapters. */
 #home.hero-paper {
   background-color: var(--brand-night);
   color: var(--brand-paper);
 }
-#selected-work { background-color: #181022; color: var(--brand-paper); }
-#services { background-color: var(--brand-surface); }
-#contact { background-color: var(--brand-purple); color: var(--brand-paper); }
-
-/* The original white-paper utilities now render legible on dark purple. */
-.text-brand-purple,
-.text-brand-cream { color: var(--brand-paper); }
-.text-brand-burgundy,
-.text-brand-paper { color: var(--brand-paper); }
-.text-brand-plum { color: var(--brand-plum); }
-.text-brand-royal { color: var(--brand-royal); }
-[class*="text-brand-purple/"] { color: var(--brand-plum); }
-[class*="text-brand-cream/"] { color: var(--brand-plum); }
-
-/* Border utilities from the light theme must not disappear on dark surfaces. */
-main [class*="border-brand-purple"],
-main [class*="border-brand-cream"] { border-color: rgba(208,175,234,.24); }
-main [class*="hover:border-brand-purple"]:hover,
-main [class*="hover:border-brand-royal"]:hover { border-color: var(--brand-lavender); }
-
-/* Surface layers for cards and controls rather than pale cards on a dark page. */
-main article.bg-white\/80,
-main article.bg-white,
-main article[data-portfolio-project] {
-  background-color: var(--brand-surface);
-  border-color: rgba(208,175,234,.19);
-}
-main input.bg-white,
-main input.bg-\[var\(--brand-surface\)\] {
-  background-color: var(--brand-elevated);
-  color: var(--brand-paper);
-  border-color: rgba(208,175,234,.32);
-}
-main input::placeholder,
-main textarea::placeholder { color: rgba(216,194,234,.72); }
-main [data-portfolio-project] > a.bg-brand-lilac { background-color: var(--brand-elevated); }
-main [data-portfolio-project]:hover { border-color: rgba(208,175,234,.46); }
-
-/* High-contrast interactive accents. Keep content panels themselves dark. */
-main a.bg-brand-lilac,
-main button.bg-brand-lilac,
-main a.bg-brand-purple,
-main button.bg-brand-purple {
-  background-color: var(--brand-lavender);
-  color: var(--brand-night);
-}
-main a.bg-brand-paper,
-main button.bg-brand-paper,
-main .bg-brand-paper\/95 {
-  background-color: var(--brand-paper);
-  color: var(--brand-night);
-}
-main .bg-brand-paper\/95.text-brand-purple,
-main a.bg-brand-paper.text-brand-purple,
-main button.bg-brand-paper.text-brand-purple { color: var(--brand-night); }
-main a.bg-brand-lilac.text-brand-purple,
-main button.bg-brand-lilac.text-brand-purple,
-main a.bg-brand-purple.text-brand-paper,
-main button.bg-brand-purple.text-brand-paper { color: var(--brand-night); }
-main [data-portfolio-project] a[href^="/projects/"]:hover,
-main a.bg-brand-purple:hover,
-main button.bg-brand-purple:hover { background-color: #e2c9f4; color: var(--brand-night); }
-main [aria-pressed="true"].bg-brand-purple {
-  background-color: var(--brand-lavender);
-  color: var(--brand-night);
-}
-
-/* Hero, selected-work action, and contact finishing touches. */
-#home .hero-headline em { color: #d6b2f0; }
+#home .hero-headline em { color: var(--brand-lavender); }
 #home span[aria-hidden="true"] { color: var(--brand-lavender); }
 #home a[href="/#selected-work"] {
+  background-color: var(--brand-royal);
+  color: var(--brand-paper);
+  border: 1px solid rgba(170, 122, 217, .45);
+}
+#selected-work {
+  background-color: var(--brand-purple);
+  color: var(--brand-paper);
+  padding-bottom: clamp(2rem, 5vw, 5rem);
+}
+#selected-work h2 { color: var(--brand-paper); }
+#selected-work a[href="/projects"] {
+  background-color: var(--brand-lilac);
+  color: var(--brand-purple);
+}
+#selected-work [data-project-overlay] { color: var(--brand-paper); }
+
+/* About page: the biography has its own unmistakably brand-purple panel. */
+#about [data-about-biography] {
+  background-color: var(--brand-purple);
+  color: var(--brand-paper);
+}
+#about [data-about-manifesto] > div > span,
+#about [data-about-biography] span[aria-hidden="true"] { color: var(--brand-lavender); }
+
+/* Expertise tab highlight and tools use the actual brand instead of grey. */
+#expertise-disciplines button[aria-pressed="true"] {
+  background-color: var(--brand-purple);
+  border-left: 3px solid var(--brand-lavender);
+  padding-left: calc(1rem - 3px);
+  color: var(--brand-paper);
+}
+#expertise-disciplines button[aria-pressed="true"] > span:last-child {
+  color: var(--brand-lavender);
+}
+#expertise-disciplines button[aria-pressed="false"]:hover {
+  background-color: var(--brand-surface);
+}
+#expertise-disciplines ul li > span[aria-hidden="true"] { color: var(--brand-lavender); }
+
+/* Branded sections gain hierarchy without adding noisy extra subdivisions. */
+#services {
+  background-color: var(--brand-surface);
+  color: var(--brand-paper);
+}
+#services article span[aria-hidden],
+#skills article span[aria-hidden] { color: var(--brand-lavender); }
+#services h2 em,
+#education h2 em,
+#toolkit h2 em,
+#expertise-disciplines h2 em,
+#experience h2 em { color: var(--brand-lavender); }
+#experience { background-color: var(--brand-purple); color: var(--brand-paper); }
+#experience [data-experience-timeline]::after { background: var(--brand-lavender); }
+#experience [data-experience-timeline] > li > span[data-motion-reached="true"] { background: var(--brand-lavender); }
+#toolkit { background-color: var(--brand-surface); }
+#process .font-display { color: var(--brand-paper); }
+#process ol li > span { color: var(--brand-lavender); }
+
+/* Projects: dark canvas, actual original-purple covers and rich-purple cards.
+   Lilac badges and royal-purple action buttons are intentionally NOT dark. */
+main article[data-portfolio-project] {
+  background-color: var(--brand-surface);
+  border-color: rgba(170, 122, 217, .35);
+}
+main article[data-portfolio-project]:hover {
+  border-color: var(--brand-lavender);
+  box-shadow: 0 18px 45px -22px rgba(50, 16, 79, .75);
+}
+main article[data-portfolio-project] > a:first-child {
+  background-color: var(--brand-purple);
+}
+main article[data-portfolio-project] span[class*="bg-brand-paper"] {
+  background-color: var(--brand-lilac);
+  color: var(--brand-purple);
+}
+main article[data-portfolio-project] span[class*="bg-brand-purple"] {
+  background-color: var(--brand-royal);
+  color: var(--brand-paper);
+}
+main article[data-portfolio-project] a[href^="/projects/"].bg-brand-lilac {
+  background-color: var(--brand-royal);
+  color: var(--brand-paper);
+}
+main article[data-portfolio-project] a[href^="/projects/"].bg-brand-lilac:hover {
   background-color: var(--brand-lavender);
   color: var(--brand-night);
 }
-#selected-work a[href="/projects"] {
-  background-color: var(--brand-lavender);
-  color: var(--brand-night);
+main input.bg-white,
+main input[class*="bg-[var(--brand-surface)]"] {
+  background-color: var(--brand-surface);
+  border-color: rgba(170, 122, 217, .55);
+  color: var(--brand-paper);
+}
+main input::placeholder,
+main textarea::placeholder { color: #cfbee1; }
+main button[aria-pressed="true"].bg-brand-purple {
+  background-color: var(--brand-royal);
+  color: var(--brand-paper);
+}
+main button[aria-pressed="false"]:hover {
+  border-color: var(--brand-lavender);
+}
+main a[class*="bg-brand-paper"] { border-color: rgba(170, 122, 217, .3); }
+
+/* Contact is another royal/plum-branded chapter; readable form controls. */
+#contact {
+  background-color: var(--brand-purple);
+  color: var(--brand-paper);
+  background-image: none;
 }
 #contact h1 span:last-child { color: var(--brand-lavender); }
-#contact input::placeholder,
-#contact textarea::placeholder { color: #c9b1dd; opacity: 1; }
-#contact input:focus,
-#contact textarea:focus { background-color: rgba(208,175,234,.075); }
-
-/* Modals and utility controls remain distinct from the canvas. */
-.artwork-lightbox::backdrop { background: rgba(9,5,15,.91); }
-.artwork-lightbox-close,
-.artwork-lightbox-nav { background: var(--brand-elevated); color: var(--brand-paper); border: 1px solid rgba(208,175,234,.3); }
-.artwork-lightbox-nav:hover { background: var(--brand-lavender); color: var(--brand-night); }
-html { scrollbar-color: #684784 var(--brand-night); }
-@media (forced-colors: active) {
-  body { background-image: none; }
-  main [class*="border-brand-purple"], main [class*="border-brand-cream"] { border-color: CanvasText; }
+#contact input,
+#contact textarea {
+  color: var(--brand-paper);
+  border-color: rgba(170, 122, 217, .75);
 }
+#contact input::placeholder,
+#contact textarea::placeholder { color: #dcc5f0; opacity: 1; }
+#contact input:focus,
+#contact textarea:focus { background-color: rgba(170, 122, 217, .09); }
+#contact button:hover span { color: var(--brand-lavender); }
 
-/* Dark-canvas details: the old paper grain does not wash out the surfaces. */
+/* Shared utility components remain branded in dark mode. */
+.artwork-lightbox::backdrop { background: rgba(9, 5, 15, .91); }
+.artwork-lightbox-close,
+.artwork-lightbox-nav {
+  background: var(--brand-purple);
+  color: var(--brand-paper);
+  border: 1px solid rgba(170, 122, 217, .6);
+}
+.artwork-lightbox-nav:hover {
+  background: var(--brand-royal);
+  color: var(--brand-paper);
+}
+html { scrollbar-color: var(--brand-royal) var(--brand-night); }
 main section.bg-brand-cream { background-image: none; }
 main section.bg-brand-burgundy,
 main section.theme-inverse {
-  background-image: radial-gradient(ellipse at 82% 14%, rgba(120,76,160,.12), transparent 57%);
+  background-image: radial-gradient(ellipse at 82% 14%, rgba(170, 122, 217, .12), transparent 57%);
   background-blend-mode: normal;
 }
 @media (max-width: 1279px) {
-  header nav[aria-label="Mobile navigation"]:not([hidden]) a.bg-cta {
-    background: var(--brand-lavender);
-    color: var(--brand-night);
+  header nav[aria-label="Mobile navigation"]:not([hidden]) {
+    background: var(--brand-purple);
+    color: var(--brand-paper);
   }
+  header nav[aria-label="Mobile navigation"]:not([hidden]) a.bg-cta {
+    background: var(--brand-royal);
+    color: var(--brand-paper);
+  }
+}
+@media (forced-colors: active) {
+  body { background-image: none; }
+  main [class*="border-brand-purple"],
+  main [class*="border-brand-cream"] { border-color: CanvasText; }
 }
